@@ -14,7 +14,7 @@ import java.util.function.Consumer;
 /** Entry point for every menu plus the chat prompts the editor uses for free-text input. */
 public final class MenuService {
 
-    private record Prompt(Consumer<String> onInput, Runnable onCancel) {
+    private record Prompt(Consumer<String> onInput, Runnable onCancel, long expires) {
     }
 
     private final PnSellerPlugin plugin;
@@ -23,6 +23,8 @@ public final class MenuService {
     private final HubMenu hub;
     private final Studio studio;
     private final MenuKit kit;
+    private static final long PROMPT_TIMEOUT_MILLIS = 60_000L;
+
     private final Map<UUID, Prompt> prompts = new ConcurrentHashMap<>();
 
     public MenuService(PnSellerPlugin plugin) {
@@ -91,13 +93,18 @@ public final class MenuService {
      */
     public void ask(Player player, String question, Consumer<String> onInput, Runnable onCancel) {
         player.closeInventory();
-        prompts.put(player.getUniqueId(), new Prompt(onInput, onCancel));
+        prompts.put(player.getUniqueId(), new Prompt(onInput, onCancel, System.currentTimeMillis() + PROMPT_TIMEOUT_MILLIS));
         player.sendMessage(plugin.getMessages().text("prompt", "question", question));
         player.sendMessage(plugin.getMessages().text("prompt-cancel"));
     }
 
+    /** A prompt nobody answers expires, so chat never stays swallowed by an editor the admin walked away from. */
     public boolean hasPrompt(UUID playerId) {
-        return prompts.containsKey(playerId);
+        Prompt prompt = prompts.get(playerId);
+        if (prompt == null) return false;
+        if (prompt.expires() >= System.currentTimeMillis()) return true;
+        prompts.remove(playerId, prompt);
+        return false;
     }
 
     /** Consumes a chat line for a pending prompt. Returns false when the player has none. */

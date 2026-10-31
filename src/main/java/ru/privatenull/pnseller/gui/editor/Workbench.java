@@ -168,6 +168,9 @@ final class Workbench {
                     String command = text.toLowerCase(Locale.ROOT).replace("/", "").trim();
                     if (command.isEmpty() || command.contains(" ")) {
                         kit.fail(who, "&cКоманда должна быть одним словом.");
+                    } else if (plugin.getServer().getCommandMap().getCommand(command) != null
+                            || (plugin.getSellers().byCommand(command) != null && !id.equals(plugin.getSellers().byCommand(command).id()))) {
+                        kit.fail(who, "&cКоманда /" + command + " уже занята. Придумайте другую.");
                     } else {
                         List<String> next = new ArrayList<>(seller.commands());
                         next.add(command);
