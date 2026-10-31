@@ -31,6 +31,7 @@ public final class PnLibraryRuntime implements PnRuntime {
     public static final String MINIMUM_VERSION = "0.0.1-dev.6";
     private static final String MODULE_ID = "pnseller";
     private static final int BSTATS_PROJECT_ID = 35033;
+    private static final String FASTSTATS_TOKEN = "75f20bf1bbcc259681dea8e170c24e87";
     private static final String POLICY_SOURCE =
             "https://raw.githubusercontent.com/pnFolder/pnlibrary-policy/main/.pnlibrary/policies/PnSellerPolicy.java";
     private static final String PLACEHOLDER_NAMESPACE = "pnseller";
@@ -76,7 +77,7 @@ public final class PnLibraryRuntime implements PnRuntime {
                             .onError(PolicyErrorAction.KEEP_RUNNING)
                             .support(PnLibraryIdentity.SUPPORT_URL)
                             .build())
-                    .metrics(metrics -> metrics.bStats(BSTATS_PROJECT_ID))
+                    .metrics(metrics -> metrics.bStats(BSTATS_PROJECT_ID).fastStats(FASTSTATS_TOKEN))
                     .updates(UPDATE_OWNER, UPDATE_REPOSITORY, updater -> updater
                             .channel(UpdateChannel.STABLE)
                             .automaticDownload(false)
