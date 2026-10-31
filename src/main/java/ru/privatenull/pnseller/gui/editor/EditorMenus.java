@@ -49,7 +49,7 @@ public final class EditorMenus {
     // ---------------------------------------------------------------- helpers
 
     private SellerHolder open(Player player, int size, String title, SellerHolder holder) {
-        Inventory inventory = Bukkit.createInventory(holder, size, ColorUtil.component(title));
+        Inventory inventory = Bukkit.createInventory(holder, size, ColorUtil.colorize(title));
         holder.bind(inventory);
         return holder;
     }

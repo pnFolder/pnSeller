@@ -196,7 +196,7 @@ final class SettingsEditor {
                 });
                 holder.set(30, toggle(Material.WRITABLE_BOOK, "Список проданных в чате", "messages.sold-details", true),
                         (who, click) -> flip(holder, who, "messages.sold-details", true));
-                holder.set(32, toggle(Material.SPYGLASS, "Сумма над панелью быстрого доступа", "messages.sold-actionbar", true),
+                holder.set(32, toggle(Material.PAPER, "Сумма над панелью быстрого доступа", "messages.sold-actionbar", true),
                         (who, click) -> flip(holder, who, "messages.sold-actionbar", true));
             }
             case DEMAND -> {

@@ -1,6 +1,5 @@
 package ru.privatenull.pnseller.support.localization;
 
-import net.kyori.adventure.text.Component;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -85,9 +84,6 @@ public final class ItemLocalization {
         return Collections.unmodifiableMap(result);
     }
 
-    public Component getNameComponent(ItemStack stack) {
-        return Component.text(getPlainName(stack));
-    }
 
     public String getPlainName(ItemStack stack) {
         if (stack == null || stack.getType().isAir()) return locale.itemFallback();

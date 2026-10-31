@@ -45,7 +45,7 @@ public final class ShopMenu {
         SellerHolder holder = new SellerHolder(SellerHolder.Kind.SHOP);
         holder.sellerId = seller.id();
         Inventory inventory = Bukkit.createInventory(holder, seller.layout().size(),
-                ColorUtil.component(seller.title()));
+                ColorUtil.colorize(seller.title()));
         holder.bind(inventory);
         SellerCategory selected = categoryId == null ? null : plugin.getRegistry().category(categoryId);
         if (selected == null || !visible.contains(selected)) selected = visible.get(0);

@@ -12,16 +12,14 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Paper%20%2F%20Purpur-1.21%20и%20новее-EFF7B9?style=flat-square" alt="Paper и Purpur">
-  <img src="https://img.shields.io/badge/Java-21-FCA865?style=flat-square" alt="Java 21">
+  <img src="https://img.shields.io/badge/Paper%20%2F%20Purpur-1.16.5%20—%2026.3-EFF7B9?style=flat-square" alt="Paper и Purpur">
+  <img src="https://img.shields.io/badge/Java-17%2B-FCA865?style=flat-square" alt="Java 17+">
   <img src="https://img.shields.io/badge/Деньги-Vault%20%7C%20PlayerPoints-65D1FC?style=flat-square" alt="Валюты">
 </p>
 
-<!-- СКРИНШОТ: общий вид магазина (классическая схема), docs/screenshots/shop.png
 <p align="center">
-  <img src="docs/screenshots/shop.png" alt="Магазин pnSeller" width="720">
+  <img src="docs/screenshots/shop.png" alt="Магазин pnSeller" width="520">
 </p>
--->
 
 ## Что это
 
@@ -56,26 +54,23 @@ pnSeller превращает любой предмет в товар. Игро�
 
 ## Скриншоты
 
-<!-- СКРИНШОТЫ: положите файлы в docs/screenshots/ и раскомментируйте блок
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/shop.png" alt="Магазин"><br><sub>Магазин</sub></td>
-    <td align="center"><img src="docs/screenshots/exchange.png" alt="Биржа"><br><sub>Биржа цен</sub></td>
+    <td align="center"><img src="docs/screenshots/shop.png" alt="Магазин"><br><sub>Магазин: товары категории и кнопки внизу</sub></td>
+    <td align="center"><img src="docs/screenshots/studio-step1.png" alt="Выбор схемы"><br><sub>Новый скупщик: выбор вида окна</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/orders.png" alt="Заказы"><br><sub>Ежедневные заказы</sub></td>
-    <td align="center"><img src="docs/screenshots/deposit.png" alt="Положи и продай"><br><sub>Положи и продай</sub></td>
+    <td align="center"><img src="docs/screenshots/workbench.png" alt="Верстак"><br><sub>Верстак скупщика</sub></td>
+    <td align="center"><img src="docs/screenshots/canvas.png" alt="Холст"><br><sub>Холст: раскладка кнопок по слотам</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/studio.png" alt="Студия"><br><sub>Студия</sub></td>
-    <td align="center"><img src="docs/screenshots/canvas.png" alt="Холст"><br><sub>Холст: раскладка кнопок</sub></td>
+    <td align="center"><img src="docs/screenshots/settings.png" alt="Настройки"><br><sub>Деньги и бонусы</sub></td>
+    <td align="center"><img src="docs/screenshots/limits.png" alt="Лимиты"><br><sub>Лимиты на весь сервер</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/templates.png" alt="Галерея схем"><br><sub>Галерея схем</sub></td>
-    <td align="center"><img src="docs/screenshots/catalog.png" alt="Каталог товаров"><br><sub>Каталог товаров</sub></td>
+    <td align="center" colspan="2"><img src="docs/screenshots/limits-tooltip.png" alt="Подсказка кнопки"><br><sub>У каждой кнопки видно текущее значение и что сделает клик</sub></td>
   </tr>
 </table>
--->
 
 ## Установка
 
@@ -96,13 +91,20 @@ pnSeller превращает любой предмет в товар. Игро�
 
 | Плагин | Нужен ли | Зачем |
 |---|---|---|
-| Paper или Purpur 1.21+ | да | Сервер |
+| Paper или Purpur 1.16.5 — 26.3 | да | Сервер |
 | pnLibrary | да, ставится сама | Общая основа: задачи, метрики, обновления, диагностика |
 | Vault + плагин экономики | нет | Продажа за деньги |
 | PlayerPoints | нет | Продажа за поинты |
 | ProtocolLib | нет | Плавное обновление окон без мерцания |
 | PlaceholderAPI | нет | Плейсхолдеры `%pnseller_*%` |
 | LuckPerms | нет | Выдача множителей и прав группам |
+
+## Версии Minecraft
+
+Плагин работает на Paper и Purpur от 1.16.5 до 26.3 и не использует Adventure и MiniMessage, которых нет в старых
+версиях. Файл `catalog/materials.yml` хранит, в какой версии появился предмет. Плагин узнаёт версию сервера и не
+загружает товары, которых в ней нет, а в консоли пишет, сколько пропущено. Поэтому одни и те же категории работают
+и на 1.16.5, и на новых версиях. У товара можно задать свои границы: `since: "1.20"` и `until: "1.21.4"`.
 
 ## Команда и права
 
@@ -267,7 +269,7 @@ plugins/pnSeller/
 
 ## Сборка
 
-Нужен JDK 21:
+Нужен JDK 21 (Gradle запускается на нём, плагин собирается под Java 17):
 
 ```bash
 JAVA_HOME="C:/Program Files/Java/jdk-21.0.12" ./gradlew.bat build

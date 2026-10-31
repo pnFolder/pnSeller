@@ -27,7 +27,7 @@ public final class OrdersMenu {
     /** Opens the window; {@code backTo} is the seller to return to, or {@code null} for no back button. */
     public void open(Player player, String backTo) {
         SellerHolder holder = new SellerHolder(SellerHolder.Kind.HUB);
-        Inventory inventory = Bukkit.createInventory(holder, 54, ColorUtil.component("&0Заказы на сегодня"));
+        Inventory inventory = Bukkit.createInventory(holder, 54, ColorUtil.colorize("&0Заказы на сегодня"));
         holder.bind(inventory);
         holder.sellerId = backTo;
         render(holder, player);

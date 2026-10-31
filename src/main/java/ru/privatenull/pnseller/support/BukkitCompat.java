@@ -117,14 +117,6 @@ public final class BukkitCompat {
         public static Object defaultData(Class<?> dataType) {
             if (dataType == org.bukkit.Color.class) return org.bukkit.Color.WHITE;
             if (dataType == Particle.DustOptions.class) return new Particle.DustOptions(org.bukkit.Color.WHITE, 1.0f);
-            // DustTransition does not exist before 1.17, so it is matched by name and only then touched.
-            if ("DustTransition".equals(dataType.getSimpleName())) {
-                try {
-                    return new Particle.DustTransition(org.bukkit.Color.WHITE, org.bukkit.Color.fromRGB(135, 210, 255), 1.0f);
-                } catch (LinkageError ignored) {
-                    return null;
-                }
-            }
             if (org.bukkit.block.data.BlockData.class.isAssignableFrom(dataType)) return Material.STONE.createBlockData();
             if (org.bukkit.inventory.ItemStack.class.isAssignableFrom(dataType)) {
                 return new org.bukkit.inventory.ItemStack(Material.NETHER_STAR);

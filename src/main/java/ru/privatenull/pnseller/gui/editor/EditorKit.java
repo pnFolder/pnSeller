@@ -27,7 +27,7 @@ final class EditorKit {
 
     SellerHolder create(int size, String title) {
         SellerHolder holder = new SellerHolder(SellerHolder.Kind.EDITOR);
-        Inventory inventory = Bukkit.createInventory(holder, size, ColorUtil.component(title));
+        Inventory inventory = Bukkit.createInventory(holder, size, ColorUtil.colorize(title));
         holder.bind(inventory);
         return holder;
     }

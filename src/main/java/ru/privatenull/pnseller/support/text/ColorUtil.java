@@ -1,81 +1,42 @@
 package ru.privatenull.pnseller.support.text;
 
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.TextColor;
-import net.kyori.adventure.text.format.TextDecoration;
-import net.kyori.adventure.text.minimessage.MiniMessage;
-import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
-
-import java.util.Map;
-
-/** Parses MiniMessage together with pnFolder legacy, RGB and RGBA colors. */
+/**
+ * Turns pnFolder color markup into plain legacy text ({@code §} codes). It uses no Adventure or MiniMessage,
+ * so it behaves the same from Minecraft 1.16.5 on, where those classes are not part of the server.
+ * Understands {@code &c}, {@code &l} and the like, {@code &#RRGGBB} and the {@code &x&R&R&G&G&B&B} form.
+ */
 public final class ColorUtil {
 
-    private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.builder()
-            .character('§')
-            .hexColors()
-            .useUnusualXRepeatedCharacterHexFormat()
-            .build();
-    private static final MiniMessage MINI_MESSAGE = MiniMessage.miniMessage();
-    /** Private-use character that gives a trailing style a text node to attach to. */
-    private static final String TRAILING_MARKER = "";
-    private static final java.util.regex.Pattern VISIBLE_CODES =
-            java.util.regex.Pattern.compile("§x(?:§[0-9a-fA-F]){6}|§.");
-    private static final Map<Character, TextColor> COLORS = Map.ofEntries(
-            Map.entry('0', NamedTextColor.BLACK), Map.entry('1', NamedTextColor.DARK_BLUE),
-            Map.entry('2', NamedTextColor.DARK_GREEN), Map.entry('3', NamedTextColor.DARK_AQUA),
-            Map.entry('4', NamedTextColor.DARK_RED), Map.entry('5', NamedTextColor.DARK_PURPLE),
-            Map.entry('6', NamedTextColor.GOLD), Map.entry('7', NamedTextColor.GRAY),
-            Map.entry('8', NamedTextColor.DARK_GRAY), Map.entry('9', NamedTextColor.BLUE),
-            Map.entry('a', NamedTextColor.GREEN), Map.entry('b', NamedTextColor.AQUA),
-            Map.entry('c', NamedTextColor.RED), Map.entry('d', NamedTextColor.LIGHT_PURPLE),
-            Map.entry('e', NamedTextColor.YELLOW), Map.entry('f', NamedTextColor.WHITE)
-    );
+    private static final char SECTION = '§';
 
     private ColorUtil() {
     }
 
-    public static Component component(String value) {
-        return MINI_MESSAGE.deserialize(toMiniMessage(value == null ? "" : value));
-    }
-
-    private static String toMiniMessage(String input) {
-        StringBuilder result = new StringBuilder(input.length());
-
-        for (int index = 0; index < input.length();) {
-            char marker = input.charAt(index);
-            if (marker != '&' && marker != '\u00A7') {
+    /** Legacy text with every color marker converted; text without markers is returned as it is. */
+    public static String colorize(String value) {
+        if (value == null || value.isEmpty()) return "";
+        StringBuilder result = new StringBuilder(value.length() + 16);
+        for (int index = 0; index < value.length();) {
+            char marker = value.charAt(index);
+            if (marker != '&' && marker != SECTION) {
                 result.append(marker);
                 index++;
                 continue;
             }
-            HexColor hex = readHex(input, index);
-            if (hex != null) {
-                result.append("<reset><#").append(hex.color().asHexString(), 1, 7).append('>');
-                index += hex.length();
+            if (isAmpersandHex(value, index)) {
+                appendHex(result, value.substring(index + 2, index + 8));
+                index += 8;
                 continue;
             }
-            if (index + 1 >= input.length()) {
-                result.append(marker);
-                index++;
+            if (isLegacyHex(value, index)) {
+                StringBuilder hex = new StringBuilder(6);
+                for (int part = index + 3; part <= index + 13; part += 2) hex.append(value.charAt(part));
+                appendHex(result, hex.toString());
+                index += 14;
                 continue;
             }
-            char code = Character.toLowerCase(input.charAt(index + 1));
-            TextColor color = COLORS.get(code);
-            if (color != null) {
-                result.append("<reset><").append(colorTag(code)).append('>');
-                index += 2;
-                continue;
-            }
-            TextDecoration decoration = decoration(code);
-            if (decoration != null) {
-                result.append('<').append(decoration.toString()).append('>');
-                index += 2;
-                continue;
-            }
-            if (code == 'r') {
-                result.append("<reset>");
+            if (index + 1 < value.length() && isCode(value.charAt(index + 1))) {
+                result.append(SECTION).append(Character.toLowerCase(value.charAt(index + 1)));
                 index += 2;
                 continue;
             }
@@ -85,47 +46,19 @@ public final class ColorUtil {
         return result.toString();
     }
 
-    /**
-     * Returns legacy text. A trailing color without text (such as the prefix "&amp;#A6B0BA")
-     * is kept so that it can be concatenated with text and colorized again.
-     */
-    /**
-     * A color prefix followed by a value. The prefix is parsed on its own, because a value that starts with
-     * hex characters (such as "26.3", "12" or "30d") would otherwise be read as the alpha part of an
-     * RGBA color like &#FCA86526 and disappear.
-     */
+    /** A color prefix followed by a value; the prefix is converted on its own so digits in the value stay text. */
     public static String paint(String color, Object value) {
         return colorize(color) + value;
     }
 
-    public static String colorize(String value) {
-        String source = value == null ? "" : value;
-        String serialized = LEGACY.serialize(component(source));
-        if (!VISIBLE_CODES.matcher(serialized).replaceAll("").isBlank()) return serialized;
-        // Without visible text Adventure drops the style, so give it a text node and remove it afterwards.
-        return LEGACY.serialize(component(source + TRAILING_MARKER)).replace(TRAILING_MARKER, "");
+    private static void appendHex(StringBuilder result, String hex) {
+        result.append(SECTION).append('x');
+        for (int index = 0; index < 6; index++) result.append(SECTION).append(Character.toLowerCase(hex.charAt(index)));
     }
 
-    private static HexColor readHex(String value, int index) {
-        if (isAmpersandHex(value, index, 6)) {
-            return new HexColor(rgb(value, index + 2), 8);
-        }
-        if (isLegacyHex(value, index)) {
-            StringBuilder hex = new StringBuilder(6);
-            for (int part = index + 3; part <= index + 13; part += 2) hex.append(value.charAt(part));
-            return new HexColor(TextColor.color(Integer.parseInt(hex.toString(), 16)), 14);
-        }
-        return null;
-    }
-
-    private static TextColor rgb(String value, int start) {
-        return TextColor.color(Integer.parseInt(value.substring(start, start + 6), 16));
-    }
-
-    private static boolean isAmpersandHex(String value, int index, int digits) {
-        if (value.charAt(index) != '&' || index + digits + 1 >= value.length()
-                || value.charAt(index + 1) != '#') return false;
-        for (int part = index + 2; part < index + 2 + digits; part++) {
+    private static boolean isAmpersandHex(String value, int index) {
+        if (value.charAt(index) != '&' || index + 8 > value.length() || value.charAt(index + 1) != '#') return false;
+        for (int part = index + 2; part < index + 8; part++) {
             if (!isHex(value.charAt(part))) return false;
         }
         return true;
@@ -134,51 +67,20 @@ public final class ColorUtil {
     private static boolean isLegacyHex(String value, int index) {
         if (index + 13 >= value.length() || Character.toLowerCase(value.charAt(index + 1)) != 'x') return false;
         for (int part = index + 2; part <= index + 12; part += 2) {
-            if ((value.charAt(part) != '&' && value.charAt(part) != '\u00A7')
+            if ((value.charAt(part) != '&' && value.charAt(part) != SECTION)
                     || !isHex(value.charAt(part + 1))) return false;
         }
         return true;
     }
 
-    private static TextDecoration decoration(char code) {
-        return switch (code) {
-            case 'k' -> TextDecoration.OBFUSCATED;
-            case 'l' -> TextDecoration.BOLD;
-            case 'm' -> TextDecoration.STRIKETHROUGH;
-            case 'n' -> TextDecoration.UNDERLINED;
-            case 'o' -> TextDecoration.ITALIC;
-            default -> null;
-        };
-    }
-
-    private static String colorTag(char code) {
-        return switch (code) {
-            case '0' -> "black";
-            case '1' -> "dark_blue";
-            case '2' -> "dark_green";
-            case '3' -> "dark_aqua";
-            case '4' -> "dark_red";
-            case '5' -> "dark_purple";
-            case '6' -> "gold";
-            case '7' -> "gray";
-            case '8' -> "dark_gray";
-            case '9' -> "blue";
-            case 'a' -> "green";
-            case 'b' -> "aqua";
-            case 'c' -> "red";
-            case 'd' -> "light_purple";
-            case 'e' -> "yellow";
-            case 'f' -> "white";
-            default -> throw new IllegalArgumentException("Unknown legacy color code: " + code);
-        };
+    private static boolean isCode(char value) {
+        char code = Character.toLowerCase(value);
+        return code >= '0' && code <= '9' || code >= 'a' && code <= 'f' || code >= 'k' && code <= 'o' || code == 'r';
     }
 
     private static boolean isHex(char value) {
         return value >= '0' && value <= '9'
                 || value >= 'a' && value <= 'f'
                 || value >= 'A' && value <= 'F';
-    }
-
-    private record HexColor(TextColor color, int length) {
     }
 }

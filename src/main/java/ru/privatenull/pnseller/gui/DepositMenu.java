@@ -44,7 +44,7 @@ public final class DepositMenu {
         }
         SellerHolder holder = new SellerHolder(SellerHolder.Kind.DEPOSIT);
         holder.sellerId = seller.id();
-        Inventory inventory = Bukkit.createInventory(holder, seller.layout().size(), ColorUtil.component(seller.title()));
+        Inventory inventory = Bukkit.createInventory(holder, seller.layout().size(), ColorUtil.colorize(seller.title()));
         holder.bind(inventory);
         holder.onClose(() -> giveBack(holder, player));
         render(holder, player);

@@ -1,7 +1,7 @@
 name: pnSeller
 version: "${version}"
 main: ru.privatenull.pnseller.PnSellerPlugin
-api-version: "1.21"
+api-version: "1.16"
 authors: [privatenull]
 website: https://github.com/PnFolder/pnSeller
 description: pnSeller - multi-universal item buyer with an in-game studio

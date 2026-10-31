@@ -25,7 +25,7 @@ public final class HubMenu {
     public void open(Player player, Seller hub) {
         SellerHolder holder = new SellerHolder(SellerHolder.Kind.HUB);
         holder.sellerId = hub.id();
-        Inventory inventory = Bukkit.createInventory(holder, hub.layout().size(), ColorUtil.component(hub.title()));
+        Inventory inventory = Bukkit.createInventory(holder, hub.layout().size(), ColorUtil.colorize(hub.title()));
         holder.bind(inventory);
         render(holder, player, hub);
         plugin.openGui(player, inventory);

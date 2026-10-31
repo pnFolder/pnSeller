@@ -241,7 +241,8 @@ public final class MenuKit {
     private void actionBar(Player player, String text) {
         if (!plugin.getConfig().getBoolean("messages.sold-actionbar", true)) return;
         try {
-            player.sendActionBar(ColorUtil.component(text));
+            player.spigot().sendMessage(net.md_5.bungee.api.ChatMessageType.ACTION_BAR,
+                    net.md_5.bungee.api.chat.TextComponent.fromLegacyText(ColorUtil.colorize(text)));
         } catch (RuntimeException | LinkageError ignored) {
             // Older servers have no action bar API; the chat message already told the player.
         }
