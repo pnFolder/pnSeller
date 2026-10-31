@@ -1,0 +1,117 @@
+# Пример категории: руды.
+# Редактируется в игре (/pnseller edit) или здесь, затем /pnseller reload.
+# match: MATERIAL - любой предмет этого типа, EXACT - только точная копия (имя, описание, чары).
+# currency: vault или playerpoints. daily-limit: штук на игрока в сутки, -1 - без лимита.
+# commands: команды консоли после продажи, доступны {player} {amount} {total} {product} {category}.
+
+display-name: '&#5FD7FFРуды и слитки'
+enabled: true
+order: 0
+permission: ''
+icon:
+  material: DIAMOND
+products:
+  coal:
+    item:
+      material: COAL
+    price: 2.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  raw_iron:
+    item:
+      material: RAW_IRON
+    price: 3.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  iron_ingot:
+    item:
+      material: IRON_INGOT
+    price: 5.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  raw_gold:
+    item:
+      material: RAW_GOLD
+    price: 5.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  gold_ingot:
+    item:
+      material: GOLD_INGOT
+    price: 8.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  redstone:
+    item:
+      material: REDSTONE
+    price: 1.5
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  lapis:
+    item:
+      material: LAPIS_LAZULI
+    price: 2.5
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  diamond:
+    item:
+      material: DIAMOND
+    price: 50.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: 256
+  emerald:
+    item:
+      material: EMERALD
+    price: 35.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: 256
+  netherite_scrap:
+    item:
+      material: NETHERITE_SCRAP
+    price: 250.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: 32
+  raw_copper:
+    item:
+      material: RAW_COPPER
+    price: 2.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  copper_ingot:
+    item:
+      material: COPPER_INGOT
+    price: 3.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  amethyst_shard:
+    item:
+      material: AMETHYST_SHARD
+    price: 6.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: 128

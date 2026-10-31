@@ -1,0 +1,120 @@
+# pnSeller - основной конфиг.
+# Категории и товары лежат в categories/*.yml и редактируются в игре: /pnseller edit
+# Тексты для игроков: messages.yml и gui.yml.
+
+# Переключатели функций.
+features:
+  # Суммы без лишнего ".0": "500 монет" вместо "500.0 монет". Дробные суммы остаются как есть.
+  whole-numbers: true
+
+# Какой скупщик открывает команда /pnseller без аргументов (имя файла из папки sellers/ без .yml).
+default-seller: main
+
+# Как выглядят суммы в магазине и сообщениях.
+# {amount} - число, {symbol} - знак валюты. Знак и шаблон можно менять для каждой валюты.
+currency:
+  # true - брать формат у плагина экономики (у Vault это обычно "$1,000.00"), настройки ниже не используются.
+  use-economy-format: false
+  # Разделитель тысяч: "," или " " или "" (без разделителя).
+  thousands-separator: " "
+  vault:
+    symbol: "$"
+    format: "{amount}{symbol}"
+  playerpoints:
+    symbol: "поинтов"
+    format: "{amount} {symbol}"
+
+# Меню.
+gui:
+  # Кнопки-головы с текстурами (Base64). Если на вашем клиенте они не прорисовываются, поставьте false: будут обычные предметы.
+  textured-heads: true
+  # Плавное появление предметов при открытии (анимация из набора GUI-инструментов pnLibrary).
+  open-animation: true
+  # Как часто обновлять открытый магазин, когда у игрока меняется инвентарь (тики, 20 = секунда).
+  # Перерисовка происходит только если на экране что-то поменялось.
+  refresh-ticks: 10
+
+# Уровни скупщика. Растут от количества проданных предметов и увеличивают выплату.
+# Можно добавлять свои уровни, порядок не важен.
+levels:
+  - { name: "Новичок", sold: 0, multiplier: 1.0 }
+  - { name: "Торговец", sold: 1000, multiplier: 1.1 }
+  - { name: "Делец", sold: 5000, multiplier: 1.2 }
+  - { name: "Купец", sold: 20000, multiplier: 1.35 }
+  - { name: "Магнат", sold: 100000, multiplier: 1.5 }
+
+# Повышенный спрос: несколько случайных товаров временно покупаются дороже.
+demand:
+  enabled: true
+  # Сколько товаров в спросе одновременно и как часто они меняются (минуты).
+  count: 3
+  rotate-minutes: 60
+  multiplier: 1.5
+
+# Биржа цен: чем больше все вместе продают товар, тем он дешевле; со временем цена восстанавливается.
+market:
+  enabled: false
+  # Сколько штук продаж роняют цену вдвое.
+  sensitivity: 2048
+  # Сколько штук давления спадает за час.
+  recovery-per-hour: 512
+  # Ниже этой доли от базовой цены не падает (0.4 = 40%).
+  min-factor: 0.4
+
+# Авто-скупщик: игроки с правом pnseller.auto включают его командой /pnseller auto
+# (или кнопкой R в меню), и предметы из инвентаря продаются сами.
+auto-sell:
+  interval-seconds: 10
+
+# Сообщения о продаже.
+messages:
+  # Список проданных предметов под строкой "Продано предметов".
+  sold-details: true
+  sold-details-max: 8
+  # Сумма над панелью быстрого доступа.
+  sold-actionbar: true
+
+# Продажа.
+selling:
+  # Пауза между командами /pnseller sellall и /pnseller hand (мс).
+  command-cooldown-ms: 1000
+  # Минимальная пауза между продажами одного игрока (мс). Защита от автокликеров и дублирования.
+  click-cooldown-ms: 150
+  # Что продаётся по клику на товар в магазине.
+  # Число - столько штук, all - всё, что есть в инвентаре.
+  click-amounts:
+    left: 1
+    right: 16
+    shift-left: 64
+    shift-right: all
+  # Цена и валюта нового товара, добавленного через редактор.
+  default-price: 1.0
+  # vault (деньги через Vault) или playerpoints (поинты).
+  default-currency: vault
+
+# Множители выплаты по праву. Если подходит несколько, берётся самый большой.
+# Выдайте игроку право, например через LuckPerms: /lp group vip permission set pnseller.multiplier.vip
+multipliers:
+  vip:
+    permission: pnseller.multiplier.vip
+    value: 1.25
+  premium:
+    permission: pnseller.multiplier.premium
+    value: 1.5
+
+# Звуки. Пустое значение отключает звук.
+sounds:
+  enabled: true
+  volume: 0.6
+  open: BLOCK_CHEST_OPEN
+  click: UI_BUTTON_CLICK
+  sell: ENTITY_EXPERIENCE_ORB_PICKUP
+  error: ENTITY_VILLAGER_NO
+
+# Статистика продаж (stats.yml) пишется в фоне с этим интервалом и при остановке сервера.
+stats:
+  save-interval-seconds: 300
+
+# Локализация названий предметов: ru_ru или en_us.
+localization:
+  locale: ru_ru

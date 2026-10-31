@@ -1,0 +1,26 @@
+name: pnSeller
+version: "${version}"
+main: ru.privatenull.pnseller.PnSellerPlugin
+api-version: "1.21"
+authors: [privatenull]
+website: https://github.com/PnFolder/pnSeller
+description: pnSeller - multi-universal item buyer with an in-game studio
+softdepend: [pnLibrary, ProtocolLib, Vault, PlayerPoints, PlaceholderAPI, LuckPerms]
+commands:
+  pnseller:
+    description: Скупщик предметов
+    usage: /<command>
+    aliases: [seller, skupshik, sell]
+permissions:
+  pnseller.use:
+    description: Открывать скупщика и продавать предметы
+    default: true
+  pnseller.auto:
+    description: Включать авто-скупщика
+    default: true
+  pnseller.admin:
+    description: Редактор, перезагрузка и просмотр чужой статистики
+    default: op
+  pnseller.multiplier.*:
+    description: Пример прав для множителей цены из config.yml
+    default: false

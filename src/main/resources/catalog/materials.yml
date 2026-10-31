@@ -1,0 +1,130 @@
+# Каталог предметов по версиям Minecraft.
+#
+# Единый конфигуратор предметов: плагин узнаёт версию сервера и пропускает всё, чего в ней ещё нет.
+# Поэтому одни и те же категории работают и на 1.16.5, и на 1.21.x, и на 26.x: лишние товары
+# просто не загружаются, а в консоли пишется, какие именно и почему.
+#
+# Здесь перечислено то, что ПОЯВИЛОСЬ позже 1.16.5. Всё, чего тут нет, считается доступным с 1.16.5.
+# Дополнить список можно самому: добавьте блок "version" + "materials".
+# Для товара в categories/*.yml можно задать свои границы: since: "1.20" и until: "1.21.4".
+# Список составлен по мере возможности; кроме него плагин проверяет, что материал реально есть на сервере.
+
+since:
+  - version: "1.17"
+    materials:
+      - AMETHYST_SHARD
+      - AMETHYST_BLOCK
+      - RAW_IRON
+      - RAW_COPPER
+      - RAW_GOLD
+      - COPPER_INGOT
+      - COPPER_ORE
+      - DEEPSLATE
+      - DEEPSLATE_COAL_ORE
+      - DEEPSLATE_IRON_ORE
+      - DEEPSLATE_COPPER_ORE
+      - DEEPSLATE_GOLD_ORE
+      - DEEPSLATE_DIAMOND_ORE
+      - DEEPSLATE_EMERALD_ORE
+      - DEEPSLATE_LAPIS_ORE
+      - DEEPSLATE_REDSTONE_ORE
+      - GLOW_BERRIES
+      - GLOW_INK_SAC
+      - GLOW_ITEM_FRAME
+      - SPYGLASS
+      - TINTED_GLASS
+      - CALCITE
+      - TUFF
+      - AXOLOTL_BUCKET
+      - POWDER_SNOW_BUCKET
+      - LIGHTNING_ROD
+      - CANDLE
+      - MOSS_BLOCK
+      - AZALEA
+      - GLOW_LICHEN
+      - BUNDLE
+  - version: "1.19"
+    materials:
+      - MUD
+      - MANGROVE_LOG
+      - MANGROVE_PLANKS
+      - MANGROVE_PROPAGULE
+      - FROGSPAWN
+      - ECHO_SHARD
+      - RECOVERY_COMPASS
+      - REINFORCED_DEEPSLATE
+      - SCULK
+      - SCULK_CATALYST
+      - SCULK_SENSOR
+      - SCULK_SHRIEKER
+      - GOAT_HORN
+      - OCHRE_FROGLIGHT
+      - VERDANT_FROGLIGHT
+      - PEARLESCENT_FROGLIGHT
+  - version: "1.20"
+    materials:
+      - CHERRY_LOG
+      - CHERRY_PLANKS
+      - CHERRY_SAPLING
+      - CHERRY_LEAVES
+      - PINK_PETALS
+      - TORCHFLOWER
+      - TORCHFLOWER_SEEDS
+      - PITCHER_PLANT
+      - PITCHER_POD
+      - SNIFFER_EGG
+      - BAMBOO_PLANKS
+      - BAMBOO_MOSAIC
+      - BRUSH
+      - SUSPICIOUS_SAND
+      - SUSPICIOUS_GRAVEL
+      - DECORATED_POT
+      - CHISELED_BOOKSHELF
+      - NETHERITE_UPGRADE_SMITHING_TEMPLATE
+      - CAMEL_SPAWN_EGG
+  - version: "1.21"
+    materials:
+      - TRIAL_KEY
+      - OMINOUS_TRIAL_KEY
+      - HEAVY_CORE
+      - MACE
+      - BREEZE_ROD
+      - WIND_CHARGE
+      - OMINOUS_BOTTLE
+      - CRAFTER
+      - COPPER_BULB
+      - COPPER_GRATE
+      - TUFF_BRICKS
+      - POLISHED_TUFF
+      - CHISELED_TUFF
+      - ARMADILLO_SCUTE
+      - WOLF_ARMOR
+      - ARMADILLO_SPAWN_EGG
+      - BREEZE_SPAWN_EGG
+  - version: "1.21.4"
+    materials:
+      - PALE_OAK_LOG
+      - PALE_OAK_PLANKS
+      - PALE_OAK_LEAVES
+      - PALE_OAK_SAPLING
+      - PALE_MOSS_BLOCK
+      - PALE_MOSS_CARPET
+      - RESIN_CLUMP
+      - RESIN_BLOCK
+      - RESIN_BRICK
+      - CREAKING_HEART
+      - OPEN_EYEBLOSSOM
+      - CLOSED_EYEBLOSSOM
+  - version: "1.21.5"
+    materials:
+      - LEAF_LITTER
+      - BUSH
+      - FIREFLY_BUSH
+      - WILDFLOWERS
+      - CACTUS_FLOWER
+      - SHORT_DRY_GRASS
+      - TALL_DRY_GRASS
+  - version: "1.21.6"
+    materials:
+      - DRIED_GHAST
+      - HAPPY_GHAST_SPAWN_EGG

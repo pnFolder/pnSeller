@@ -1,0 +1,47 @@
+prefix: "&#5FD7FF&lᴘɴѕᴇʟʟᴇʀ &7» &f"
+
+no-permission: "{prefix}У вас нет прав."
+only-player: "{prefix}Эта команда доступна только игроку."
+player-not-found: "{prefix}Игрок не найден. Он должен хотя бы раз зайти на сервер."
+
+no-categories: "{prefix}Скупщик пока ничего не покупает."
+sold: "{prefix}Продано &#EFF7B9{amount} &fшт. &#EFF7B9{item} &fза &#A7F3D0{total}"
+sold-many: "{prefix}Продано предметов: &#EFF7B9{items}&f, получено: &#A7F3D0{total}"
+sold-line: "   &#69747E• &f{item} &#EFF7B9×{amount} &#69747E— &#A7F3D0{total}"
+sold-more: "   &#69747E...и ещё позиций: {count}"
+sold-actionbar: "&#A7F3D0+{total}"
+nothing-to-sell: "{prefix}У вас нет предметов, которые покупает скупщик."
+product-disabled: "{prefix}Этот товар сейчас не покупается."
+category-no-permission: "{prefix}У вас нет доступа к этой категории."
+currency-unavailable: "{prefix}Валюта &#EFF7B9{currency} &fсейчас недоступна. Сообщите администратору."
+server-limit-reached: "{prefix}Этот товар на сегодня уже сдали всем сервером, лимит исчерпан. Приходите завтра."
+budget-empty: "{prefix}Бюджет скупщика на сегодня закончился. Он снова заплатит после полуночи."
+limit-reached: "{prefix}Дневной лимит продажи этого товара исчерпан."
+payout-too-small: "{prefix}Выплата слишком мала. Продайте больше предметов за раз."
+sale-cancelled: "{prefix}Продажа отменена."
+sale-failed: "{prefix}Не удалось завершить продажу, предметы возвращены."
+
+deposit-rejected: "{prefix}Этот предмет скупщик не принимает."
+deposit-full: "{prefix}В меню нет места для этого предмета."
+seller-not-found: "{prefix}Такого скупщика нет."
+seller-no-permission: "{prefix}У вас нет доступа к этому скупщику."
+hand-empty: "{prefix}У вас в руке ничего нет."
+hand-not-sellable: "{prefix}Этот предмет скупщик не покупает."
+auto-on: "{prefix}Авто-скупщик &#A7F3D0включён&f: предметы из инвентаря продаются сами."
+auto-off: "{prefix}Авто-скупщик &#FF8A8Aвыключен&f."
+auto-sold: "{prefix}Авто-скупщик продал &#EFF7B9{items} &fпредм. за &#A7F3D0{total}"
+booster-given: "{prefix}Бустер x{multiplier} на {minutes} мин. выдан игроку &#EFF7B9{player}"
+booster-received: "{prefix}Вы получили бустер x{multiplier} на {minutes} мин. к выплатам скупщика!"
+booster-global: "{prefix}Бустер скупщика для всех: &#A7F3D0x{multiplier} &fна {minutes} мин.!"
+booster-cleared: "{prefix}Бустер сброшен."
+
+
+reloaded: "{prefix}Конфиг, тексты и категории перезагружены."
+reload-failed: "{prefix}Перезагрузка не удалась, подробности в консоли."
+
+
+# Ввод текста в редакторе через чат.
+prompt: "{prefix}&#EFF7B9{question}"
+prompt-cancel: "{prefix}Напишите в чат ответ или &#EFF7B9cancel &fдля отмены."
+prompt-cancelled: "{prefix}Отменено."
+editor-line: "{prefix}{text}"

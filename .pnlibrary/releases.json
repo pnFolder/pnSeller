@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "product": "pnseller",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "channel": "stable",
+      "description": "Первый релиз: скупщик на 54 слота, Студия для настройки кликами, схемы окна, лимиты на весь сервер.",
+      "changelogUrl": "https://github.com/PnFolder/pnSeller/blob/master/.pnlibrary/changelogs/1.0.0.md",
+      "publishedAt": "2026-10-31T12:00:00Z",
+      "api": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "artifacts": [
+        {
+          "file": "pnSeller-1.0.0.jar",
+          "platform": "BUKKIT",
+          "java": {
+            "minimum": 17
+          },
+          "url": "https://github.com/PnFolder/pnSeller/releases/download/v1.0.0/pnSeller-1.0.0.jar",
+          "sha256": "1bd47924d03aad6c8697d058d1c6001d0b5011583c2b0f5c139114e0a7fc0354",
+          "size": 977088
+        }
+      ]
+    }
+  ]
+}

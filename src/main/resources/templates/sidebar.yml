@@ -1,0 +1,20 @@
+name: '&#5FD7FFВкладки слева'
+description:
+  - 'Вертикальный список категорий слева,'
+  - 'справа - товары. Удобно при многих вкладках'
+play: 'Игрок выбирает категорию слева и кликает по товару - предмет продаётся из инвентаря.'
+icon: BOOKSHELF
+type: SHOP
+layout:
+  empty-fill: '#'
+  pattern:
+    - 'T#PPPPPPP'
+    - 'T#PPPPPPP'
+    - 'T#PPPPPPP'
+    - 'T#PPPPPPP'
+    - 'T#PPPPPPP'
+    - '[]<ESIRA>'
+items:
+  '#':
+    material: BLUE_STAINED_GLASS_PANE
+    name: ' '

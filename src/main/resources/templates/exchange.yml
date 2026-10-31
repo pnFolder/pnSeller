@@ -1,0 +1,25 @@
+name: '&#65D1FCБиржа'
+play: 'Все товары в одном списке, лучшие по цене сейчас - сверху. Чем больше сервер продаёт товар, тем он дешевле; цена восстанавливается сама.'
+description:
+  - 'Живой рынок: у каждого товара виден курс'
+  - 'в процентах и когда он восстановится.'
+  - 'Включите «Биржа цен» в Деньги и бонусы → Спрос'
+icon: COMPASS
+type: SHOP
+mode: MARKET
+layout:
+  empty-fill: '#'
+  pattern:
+    - '+#+#I#+#+'
+    - '#PPPPPPP#'
+    - '#PPPPPPP#'
+    - '#PPPPPPP#'
+    - '+#######+'
+    - '<#+#A#+R>'
+items:
+  '#':
+    material: BLACK_STAINED_GLASS_PANE
+    name: ' '
+  '+':
+    material: CYAN_STAINED_GLASS_PANE
+    name: ' '

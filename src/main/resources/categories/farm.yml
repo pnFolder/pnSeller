@@ -1,0 +1,93 @@
+# Пример категории: ферма.
+# Редактируется в игре (/pnseller edit) или здесь, затем /pnseller reload.
+# match: MATERIAL - любой предмет этого типа, EXACT - только точная копия (имя, описание, чары).
+# currency: vault или playerpoints. daily-limit: штук на игрока в сутки, -1 - без лимита.
+# commands: команды консоли после продажи, доступны {player} {amount} {total} {product} {category}.
+
+display-name: '&#A7F3D0Ферма'
+enabled: true
+order: 1
+permission: ''
+icon:
+  material: WHEAT
+products:
+  wheat:
+    item:
+      material: WHEAT
+    price: 1.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  carrot:
+    item:
+      material: CARROT
+    price: 1.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  potato:
+    item:
+      material: POTATO
+    price: 1.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  beetroot:
+    item:
+      material: BEETROOT
+    price: 1.2
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  melon_slice:
+    item:
+      material: MELON_SLICE
+    price: 0.5
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  pumpkin:
+    item:
+      material: PUMPKIN
+    price: 2.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  sugar_cane:
+    item:
+      material: SUGAR_CANE
+    price: 0.8
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  cocoa_beans:
+    item:
+      material: COCOA_BEANS
+    price: 1.5
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  glow_berries:
+    item:
+      material: GLOW_BERRIES
+    price: 1.5
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  pitcher_pod:
+    item:
+      material: PITCHER_POD
+    price: 3.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1

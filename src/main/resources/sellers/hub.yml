@@ -1,0 +1,26 @@
+# Главное меню скупщиков: кнопки открывают другие скупщики из папки sellers/.
+# Чтобы /pnseller открывал сначала его, поставьте в config.yml: default-seller: hub
+
+type: HUB
+enabled: true
+title: '&0Скупщики'
+permission: ''
+commands: [skupka]
+# Какие скупщики показывать. Пусто - все включённые, кроме хабов.
+sellers: []
+
+layout:
+  pattern:
+    - '#########'
+    - '#NNNNNNN#'
+    - '#########'
+    - '####X####'
+
+icon:
+  material: NETHER_STAR
+  name: '&#5FD7FFГлавное меню'
+
+items:
+  '#':
+    material: GRAY_STAINED_GLASS_PANE
+    name: ' '

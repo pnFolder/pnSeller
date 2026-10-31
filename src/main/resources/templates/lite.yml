@@ -1,0 +1,24 @@
+name: '&#C79BFFПоложи и продай'
+play: 'Игрок кладёт предметы в любые слоты окна, сверху видит свой уровень и множитель, а справа внизу нажимает кнопку продажи.'
+description:
+  - 'Привычный всем скупщик с анархий:'
+  - 'без вкладок, статистика сверху,'
+  - 'кнопка продажи в правом нижнем углу'
+icon: ENDER_CHEST
+type: DEPOSIT
+layout:
+  empty-fill: '#'
+  pattern:
+    - '+#+#I#+#+'
+    - 'DDDDDDDDD'
+    - 'DDDDDDDDD'
+    - 'DDDDDDDDD'
+    - 'DDDDDDDDD'
+    - 'X#+#R#+#C'
+items:
+  '#':
+    material: BLACK_STAINED_GLASS_PANE
+    name: ' '
+  '+':
+    material: PURPLE_STAINED_GLASS_PANE
+    name: ' '

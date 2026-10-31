@@ -1,0 +1,85 @@
+# Пример категории: дроп с мобов.
+# Редактируется в игре (/pnseller edit) или здесь, затем /pnseller reload.
+# match: MATERIAL - любой предмет этого типа, EXACT - только точная копия (имя, описание, чары).
+# currency: vault или playerpoints. daily-limit: штук на игрока в сутки, -1 - без лимита.
+# commands: команды консоли после продажи, доступны {player} {amount} {total} {product} {category}.
+
+display-name: '&#FFB347Дроп с мобов'
+enabled: true
+order: 2
+permission: ''
+icon:
+  material: ROTTEN_FLESH
+products:
+  rotten_flesh:
+    item:
+      material: ROTTEN_FLESH
+    price: 0.5
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  bone:
+    item:
+      material: BONE
+    price: 1.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  string:
+    item:
+      material: STRING
+    price: 1.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  gunpowder:
+    item:
+      material: GUNPOWDER
+    price: 2.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  spider_eye:
+    item:
+      material: SPIDER_EYE
+    price: 1.5
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: -1
+  ender_pearl:
+    item:
+      material: ENDER_PEARL
+    price: 15.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: 64
+  blaze_rod:
+    item:
+      material: BLAZE_ROD
+    price: 10.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: 64
+  echo_shard:
+    item:
+      material: ECHO_SHARD
+    price: 40.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: 16
+  breeze_rod:
+    item:
+      material: BREEZE_ROD
+    price: 12.0
+    currency: vault
+    match: MATERIAL
+    enabled: true
+    daily-limit: 64
