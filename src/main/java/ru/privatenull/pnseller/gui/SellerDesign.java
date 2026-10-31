@@ -67,6 +67,28 @@ public final class SellerDesign {
         if (texture.equals(TITLE)) return org.bukkit.Material.NAME_TAG;
         if (texture.equals(LAYOUT)) return org.bukkit.Material.PAINTING;
         if (texture.equals(REWARD_COMMAND)) return org.bukkit.Material.COMMAND_BLOCK;
+        if (texture.equals(GUIDE)) return org.bukkit.Material.BOOK;
+        if (texture.equals(BRUSH)) return org.bukkit.Material.PAINTING;
+        if (texture.equals(FRAME)) return org.bukkit.Material.ITEM_FRAME;
+        if (texture.equals(CHEST)) return org.bukkit.Material.CHEST;
+        if (texture.equals(MONEY_BAG)) return org.bukkit.Material.GOLD_BLOCK;
+        if (texture.equals(GOLD_INGOTS)) return org.bukkit.Material.GOLD_INGOT;
+        if (texture.equals(LOCK)) return org.bukkit.Material.IRON_DOOR;
+        if (texture.equals(KEY)) return org.bukkit.Material.TRIPWIRE_HOOK;
+        if (texture.equals(NAME_TAG)) return org.bukkit.Material.NAME_TAG;
+        if (texture.equals(CLOCK)) return org.bukkit.Material.CLOCK;
+        if (texture.equals(TROPHY)) return org.bukkit.Material.EXPERIENCE_BOTTLE;
+        if (texture.equals(PERCENT)) return org.bukkit.Material.COMPASS;
+        if (texture.equals(SHOP)) return org.bukkit.Material.EMERALD;
+        if (texture.equals(EYE)) return org.bukkit.Material.ENDER_EYE;
+        if (texture.equals(PLUS)) return org.bukkit.Material.LIME_CONCRETE;
+        if (texture.equals(CROSS)) return org.bukkit.Material.RED_CONCRETE;
+        if (texture.equals(ARROW_LEFT) || texture.equals(ARROW_RIGHT)) return org.bukkit.Material.ARROW;
+        if (texture.equals(GEAR)) return org.bukkit.Material.COMPARATOR;
+        if (texture.equals(SPEAKER)) return org.bukkit.Material.NOTE_BLOCK;
+        if (texture.equals(DIAMOND)) return org.bukkit.Material.DIAMOND;
+        if (texture.equals(VAULT)) return org.bukkit.Material.ENDER_CHEST;
+        if (texture.equals(HOURGLASS)) return org.bukkit.Material.REPEATER;
         return org.bukkit.Material.PAPER;
     }
 

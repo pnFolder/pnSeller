@@ -20,6 +20,7 @@ public final class Studio {
     private final DecorEditor decor;
     private final EditorMenus catalog;
     private final SettingsEditor settings;
+    private final QuestEditor quests;
 
     public Studio(PnSellerPlugin plugin) {
         this.kit = new EditorKit(plugin);
@@ -31,6 +32,7 @@ public final class Studio {
         this.decor = new DecorEditor(plugin, kit, this);
         this.catalog = new EditorMenus(plugin, this);
         this.settings = new SettingsEditor(plugin, kit, who -> home.open(who, 0));
+        this.quests = new QuestEditor(plugin, kit, this);
     }
 
     /** The studio's front page. */
@@ -68,6 +70,10 @@ public final class Studio {
 
     SettingsEditor settings() {
         return settings;
+    }
+
+    QuestEditor quests() {
+        return quests;
     }
 
     static String typeName(SellerType type) {

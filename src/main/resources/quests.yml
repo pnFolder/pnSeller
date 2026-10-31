@@ -1,0 +1,229 @@
+# Задания. Проще всего собирать их в игре: /seller → Задания (нужно право pnseller.admin).
+#
+# Линия - набор заданий. Задание просит продать товары и платит награду.
+#
+# Линия (lines.<id>):
+#   name, icon, description - вид в окне заданий
+#   mode: SEQUENTIAL - каждое следующее задание открывается после предыдущего
+#         OPEN       - все задания доступны сразу
+#   requires: [другие линии] - линия откроется, когда эти линии пройдены
+#   permission: право, нужное, чтобы линию видеть (пусто - всем)
+#   repeat: ONCE или DAILY - значение по умолчанию для заданий линии
+#
+# Задание (quests.<id>):
+#   repeat: ONCE - выполняется один раз навсегда, DAILY - заново каждый день (в полночь)
+#   extra: true - дополнительное задание: появляется, когда пройдены все основные задания линии
+#   goals - что нужно сделать (все условия сразу):
+#       категория/товар: штук   - продать этот товар
+#       cat:категория: штук     - продать любые товары категории
+#       any: штук               - продать любые предметы
+#       earn: сумма             - заработать на продажах
+#   reward:
+#       money, currency (vault или playerpoints) - деньги
+#       bonus: ×1.5 даёт +50% к выручке за время выполнения задания
+#       items - предметы (в игре добавляются кликом по предмету в инвентаре)
+#       commands - команды консоли, {player} - ник
+#
+# Ничего не сломается, если оставить только одну линию: окно сразу откроет её.
+
+lines:
+  daily:
+    order: 0
+    name: '&#F6E58DЗадания на день'
+    icon: CLOCK
+    description:
+      - 'Обновляются каждый день в полночь.'
+    mode: OPEN
+    repeat: DAILY
+    quests:
+      wheat-rush:
+        order: 0
+        name: '&#F6E58DПшеничная лихорадка'
+        icon: WHEAT
+        description:
+          - 'Сдайте 200 пшеницы за день.'
+        goals:
+          farm/wheat: 200
+        reward:
+          bonus: 1.5
+      harvest-set:
+        order: 1
+        name: '&#A7F3D0Набор фермера'
+        icon: HAY_BLOCK
+        description:
+          - 'По 64 пшеницы, моркови и картофеля.'
+        goals:
+          farm/wheat: 64
+          farm/carrot: 64
+          farm/potato: 64
+        reward:
+          bonus: 1.2
+          money: 500
+
+  farmer:
+    order: 1
+    name: '&#A7F3D0Путь фермера'
+    icon: WHEAT_SEEDS
+    description:
+      - 'Задания открываются по очереди.'
+      - 'Когда все пройдены, появится особое.'
+    mode: SEQUENTIAL
+    repeat: ONCE
+    quests:
+      first-harvest:
+        order: 0
+        name: '&#A7F3D0Первый урожай'
+        icon: WHEAT
+        description:
+          - 'Продайте 100 пшеницы.'
+        goals:
+          farm/wheat: 100
+        reward:
+          money: 300
+      root-crops:
+        order: 1
+        name: '&#A7F3D0Корнеплоды'
+        icon: CARROT
+        description:
+          - 'Продайте по 200 моркови и картофеля.'
+        goals:
+          farm/carrot: 200
+          farm/potato: 200
+        reward:
+          money: 600
+      big-farm:
+        order: 2
+        name: '&#A7F3D0Большое хозяйство'
+        icon: HAY_BLOCK
+        description:
+          - 'Продайте 1000 предметов с фермы.'
+        goals:
+          cat:farm: 1000
+        reward:
+          bonus: 1.1
+          money: 1500
+      harvest-master:
+        order: 3
+        extra: true
+        name: '&#FFD166Мастер урожая'
+        icon: GOLDEN_CARROT
+        description:
+          - 'Особое задание: заработайте на продажах 20 000.'
+        goals:
+          earn: 20000
+        reward:
+          money: 5000
+          commands:
+            - 'give {player} golden_carrot 8'
+
+  miner:
+    order: 2
+    name: '&#5FD7FFПуть шахтёра'
+    icon: IRON_PICKAXE
+    description:
+      - 'От угля до алмазов, по очереди.'
+    mode: SEQUENTIAL
+    repeat: ONCE
+    quests:
+      coal:
+        order: 0
+        name: '&#5FD7FFУгольная лихорадка'
+        icon: COAL
+        goals:
+          ores/coal: 128
+        reward:
+          money: 400
+      iron:
+        order: 1
+        name: '&#5FD7FFЖелезная хватка'
+        icon: IRON_INGOT
+        goals:
+          ores/iron_ingot: 64
+        reward:
+          money: 800
+      gold:
+        order: 2
+        name: '&#5FD7FFЗолотая жила'
+        icon: GOLD_INGOT
+        goals:
+          ores/gold_ingot: 64
+        reward:
+          money: 1500
+      diamonds:
+        order: 3
+        name: '&#5FD7FFБлеск алмазов'
+        icon: DIAMOND
+        goals:
+          ores/diamond: 16
+        reward:
+          money: 4000
+      emeralds:
+        order: 4
+        extra: true
+        name: '&#FFD166Изумрудный король'
+        icon: EMERALD
+        description:
+          - 'Особое задание после всех основных.'
+        goals:
+          ores/emerald: 32
+        reward:
+          money: 8000
+
+  hunter:
+    order: 3
+    name: '&#FFB347Охотник'
+    icon: BOW
+    description:
+      - 'Все задания открыты сразу, берите в любом порядке.'
+    mode: OPEN
+    repeat: ONCE
+    quests:
+      flesh:
+        order: 0
+        name: '&#FFB347Падаль'
+        icon: ROTTEN_FLESH
+        goals:
+          mobs/rotten_flesh: 128
+        reward:
+          money: 300
+      bones:
+        order: 1
+        name: '&#FFB347Костяная мука'
+        icon: BONE
+        goals:
+          mobs/bone: 128
+        reward:
+          money: 300
+      pearls:
+        order: 2
+        name: '&#FFB347Жемчужина края'
+        icon: ENDER_PEARL
+        goals:
+          mobs/ender_pearl: 16
+        reward:
+          money: 1200
+
+  legend:
+    order: 4
+    name: '&#FFD166Легенда скупщика'
+    icon: NETHER_STAR
+    description:
+      - 'Откроется, когда вы пройдёте пути фермера,'
+      - 'шахтёра и охотника.'
+    mode: OPEN
+    repeat: ONCE
+    requires:
+      - farmer
+      - miner
+      - hunter
+    quests:
+      fortune:
+        order: 0
+        name: '&#FFD166Состояние'
+        icon: GOLD_BLOCK
+        goals:
+          earn: 100000
+        reward:
+          money: 25000
+          commands:
+            - 'give {player} nether_star 1'

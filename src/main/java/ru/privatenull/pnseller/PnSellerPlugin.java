@@ -58,7 +58,7 @@ public final class PnSellerPlugin extends JavaPlugin {
     private StatsService stats;
     private ru.privatenull.pnseller.shop.MarketService market;
     private ru.privatenull.pnseller.shop.ServerLimits limits;
-    private ru.privatenull.pnseller.shop.Orders orders;
+    private ru.privatenull.pnseller.quest.Quests quests;
     private SellService sells;
     private MenuService menus;
     private GuiUpdateService guiUpdates;
@@ -127,8 +127,9 @@ public final class PnSellerPlugin extends JavaPlugin {
         market.load();
         limits = new ru.privatenull.pnseller.shop.ServerLimits(this);
         limits.load();
-        orders = new ru.privatenull.pnseller.shop.Orders(this);
-        orders.load();
+        quests = new ru.privatenull.pnseller.quest.Quests(this);
+        quests.load();
+        quests.loadData();
         sells = new SellService(this);
         menus = new MenuService(this);
 
@@ -143,6 +144,7 @@ public final class PnSellerPlugin extends JavaPlugin {
             stats.save(false);
             market.save();
             limits.save();
+            quests.save(false);
         });
         long refresh = Math.max(2L, getConfig().getLong("gui.refresh-ticks", 10L));
         tasks.timer(refresh, refresh, () -> menus.shop().refreshOpen());
@@ -164,6 +166,7 @@ public final class PnSellerPlugin extends JavaPlugin {
         if (stats != null) stats.save(true);
         if (market != null) market.save();
         if (limits != null) limits.save();
+        if (quests != null) quests.save(true);
         PnRuntime closingRuntime = pnRuntime;
         pnRuntime = null;
         tasks.bind(null);
@@ -190,8 +193,8 @@ public final class PnSellerPlugin extends JavaPlugin {
             sellers.reload();
             templates.reload();
             progression.reload();
-            orders.load();
             boolean loaded = registry.reload();
+            quests.load();
             progression.rotateDemand();
             return loaded;
         } catch (RuntimeException failure) {
@@ -206,8 +209,8 @@ public final class PnSellerPlugin extends JavaPlugin {
         return tasks;
     }
 
-    public ru.privatenull.pnseller.shop.Orders getOrders() {
-        return orders;
+    public ru.privatenull.pnseller.quest.Quests getQuests() {
+        return quests;
     }
 
     public Texts getMessages() {

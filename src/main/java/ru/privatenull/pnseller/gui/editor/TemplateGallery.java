@@ -37,7 +37,8 @@ final class TemplateGallery {
 
     private void render(SellerHolder holder, Player player) {
         holder.clear();
-        List<Template> all = new ArrayList<>();
+        List<Template> all = new ArrayList<>(List.of(blank(ru.privatenull.pnseller.seller.SellerType.SHOP),
+                blank(ru.privatenull.pnseller.seller.SellerType.DEPOSIT)));
         for (Template candidate : plugin.getTemplates().all()) {
             if (candidate.type() != ru.privatenull.pnseller.seller.SellerType.HUB) all.add(candidate);
         }
@@ -72,6 +73,21 @@ final class TemplateGallery {
             else studio.workbench().open(who, sellerId);
         }, "Схемы", "Свои схемы кладите в templates/");
         holder.fillEmpty(Icons.filler(Material.BLACK_STAINED_GLASS_PANE), 0, 53);
+    }
+
+    private static final String BLANK = "blank-";
+
+    /** An empty canvas of the given kind: the admin draws the whole menu from nothing. */
+    private static Template blank(ru.privatenull.pnseller.seller.SellerType type) {
+        org.bukkit.configuration.file.YamlConfiguration yaml = new org.bukkit.configuration.file.YamlConfiguration();
+        boolean shop = type == ru.privatenull.pnseller.seller.SellerType.SHOP;
+        yaml.set("name", "&#FFFFFFПустой холст · " + (shop ? "магазин" : "положи и продай"));
+        yaml.set("description", List.of("Чистое окно без единой кнопки.", "Вы расставляете всё сами и можете", "сохранить результат как свою схему."));
+        yaml.set("play", shop ? "Как вы настроите: клик по товару" : "Как вы настроите: кладёт предметы и жмёт кнопку");
+        yaml.set("icon", "PAINTING");
+        yaml.set("type", type.name());
+        yaml.set("layout.pattern", List.of(" ".repeat(9), " ".repeat(9), " ".repeat(9), " ".repeat(9), " ".repeat(9), " ".repeat(9)));
+        return new Template(BLANK + type.name().toLowerCase(java.util.Locale.ROOT), yaml);
     }
 
     private ItemStack card(Template template, String sellerId) {
@@ -119,7 +135,8 @@ final class TemplateGallery {
             if (plugin.getSellers().createFrom(id, template)) {
                 kit.ok(player);
                 kit.say(player, "&aСкупщик &f" + id + "&a создан из схемы «" + template.id() + "».");
-                studio.workbench().open(player, id);
+                if (template.id().startsWith(BLANK)) studio.canvas().open(player, id);
+                else studio.workbench().open(player, id);
             } else {
                 kit.fail(player, "&cНе удалось создать скупщика, подробности в консоли.");
                 studio.home().open(player, 0);

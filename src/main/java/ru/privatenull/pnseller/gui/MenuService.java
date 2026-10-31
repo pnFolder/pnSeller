@@ -22,7 +22,7 @@ public final class MenuService {
     private final DepositMenu deposit;
     private final HubMenu hub;
     private final Studio studio;
-    private final OrdersMenu orders;
+    private final QuestsMenu quests;
     private final MenuKit kit;
     private static final long PROMPT_TIMEOUT_MILLIS = 60_000L;
 
@@ -35,7 +35,7 @@ public final class MenuService {
         this.deposit = new DepositMenu(plugin, kit);
         this.hub = new HubMenu(plugin, kit);
         this.studio = new Studio(plugin);
-        this.orders = new OrdersMenu(plugin);
+        this.quests = new QuestsMenu(plugin);
     }
 
     public MenuKit kit() {
@@ -85,8 +85,8 @@ public final class MenuService {
         openSeller(player, null, null);
     }
 
-    public void openOrders(Player player, String backTo) {
-        orders.open(player, backTo);
+    public void openQuests(Player player, String backTo) {
+        quests.open(player, backTo);
     }
 
     public void openStudio(Player player) {

@@ -3,9 +3,7 @@ package ru.privatenull.pnseller.stats;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 
 /** What one player has sold: lifetime totals plus the counters of the current day. */
 public final class PlayerStats {
@@ -15,8 +13,6 @@ public final class PlayerStats {
     private final Map<String, Double> earned = new LinkedHashMap<>();
     private String day = "";
     private final Map<String, Integer> soldToday = new HashMap<>();
-    private final Map<String, Double> earnedToday = new HashMap<>();
-    private final Set<String> claimedToday = new HashSet<>();
     private double boosterMultiplier = 1.0;
     private long boosterUntil;
     private boolean autoSell;
@@ -83,20 +79,9 @@ public final class PlayerStats {
         return soldToday;
     }
 
-    public Map<String, Double> todayEarned() {
-        return earnedToday;
-    }
-
-    /** Ids of the orders this player has already been paid for today. */
-    public Set<String> todayClaimed() {
-        return claimedToday;
-    }
-
     public void restoreDay(String day, Map<String, Integer> counters) {
         this.day = day == null ? "" : day;
         soldToday.clear();
-        earnedToday.clear();
-        claimedToday.clear();
         if (counters != null) soldToday.putAll(counters);
     }
 
@@ -106,8 +91,6 @@ public final class PlayerStats {
         if (!key.equals(day)) {
             day = key;
             soldToday.clear();
-            earnedToday.clear();
-            claimedToday.clear();
         }
     }
 
@@ -120,17 +103,6 @@ public final class PlayerStats {
         rollDay(today);
         soldItems += amount;
         soldToday.merge(productKey, amount, Integer::sum);
-        earnedToday.merge(productKey, total, Double::sum);
         earned.merge(currency, total, Double::sum);
-    }
-
-    public double earnedToday(String productKey, LocalDate today) {
-        rollDay(today);
-        return earnedToday.getOrDefault(productKey, 0.0);
-    }
-
-    public boolean claimed(String orderId, LocalDate today) {
-        rollDay(today);
-        return claimedToday.contains(orderId);
     }
 }

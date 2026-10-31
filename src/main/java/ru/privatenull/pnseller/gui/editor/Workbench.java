@@ -90,7 +90,7 @@ final class Workbench {
             studio.gallery().open(who, id);
         });
         holder.set(12, kit.tile(SellerDesign.FRAME, "Шаг 2. Расположить кнопки",
-                EditorKit.text("Окно как его увидит игрок. Красьте слоты:", "вкладки, товары, кнопки, свои предметы"),
+                EditorKit.text("Окно как его увидит игрок. Кликните по слоту:", "выберите кнопку из списка. Свой холст и", "сохранение схем тоже тут"),
                 EditorKit.params("Рядов", String.valueOf(seller.layout().rows())),
                 Icons.click("ЛКМ", "Открыть окно для правки")), (who, click) -> {
             kit.click(who);
@@ -189,6 +189,15 @@ final class Workbench {
                 studio.showcase().open(who, id);
             });
         }
+
+        holder.set(40, kit.tile(SellerDesign.TROPHY, "Задания",
+                EditorKit.text("Линии заданий для игроков: открываются", "по очереди или сразу, с наградами и финалом"),
+                EditorKit.params("Линий", String.valueOf(plugin.getQuests().lines().size()),
+                        "Заданий", String.valueOf(plugin.getQuests().questCount())),
+                Icons.click("ЛКМ", "Открыть")), (who, click) -> {
+            kit.click(who);
+            studio.quests().lines(who);
+        });
 
         // Bottom row: tools.
         holder.set(46, kit.tile(SellerDesign.EYE, "Посмотреть как игрок",

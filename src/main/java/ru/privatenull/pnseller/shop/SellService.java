@@ -144,7 +144,7 @@ public final class SellService {
         plugin.getLimits().record(productKey, amount);
         if (budgeted) plugin.getLimits().spend(seller, total);
         runCommands(player, category, product, amount, total, currency);
-        plugin.getOrders().onSold(player, productKey);
+        plugin.getQuests().onSold(player, category.id(), productKey, amount, total);
         return new Result(Status.SOLD, amount, total, currencyId);
     }
 

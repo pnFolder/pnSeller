@@ -67,10 +67,10 @@ public final class MenuKit {
             }
         }
         for (int slot : layout.slots(Layout.ORDERS)) {
-            holder.set(slot, Icons.head(SellerDesign.TROPHY, gui.raw("shop.orders.name"),
-                    gui.lines("shop.orders.lore").toArray(String[]::new)), (who, click) -> {
+            holder.set(slot, Icons.head(SellerDesign.TROPHY, gui.raw("shop.quests.name"),
+                    gui.lines("shop.quests.lore").toArray(String[]::new)), (who, click) -> {
                 plugin.playSound(who, "click");
-                plugin.getMenus().openOrders(who, seller.id());
+                plugin.getMenus().openQuests(who, seller.id());
             });
         }
         boolean auto = plugin.getStats().autoSell(player.getUniqueId());

@@ -27,7 +27,7 @@ class BundledResourcesTest {
         YamlConfiguration messages = load("messages.yml");
         for (String key : List.of("prefix", "no-permission", "only-player", "player-not-found",
                 "no-categories", "sold", "sold-many", "nothing-to-sell", "product-disabled", "category-no-permission",
-                "currency-unavailable", "limit-reached", "order-done", "server-limit-reached", "budget-empty", "payout-too-small", "sale-cancelled", "sale-failed",
+                "currency-unavailable", "limit-reached", "quest-done", "quest-unlocked", "server-limit-reached", "budget-empty", "payout-too-small", "sale-cancelled", "sale-failed",
                 "reloaded", "reload-failed", "prompt", "prompt-cancel",
                 "prompt-cancelled", "editor-line", "sold-line", "sold-more", "sold-actionbar", "deposit-rejected",
                 "deposit-full", "seller-not-found", "seller-no-permission", "hand-empty", "hand-not-sellable",
@@ -92,18 +92,25 @@ class BundledResourcesTest {
     }
 
     @Test
-    void bundledOrdersPointAtBundledProducts() throws Exception {
-        ConfigurationSection orders = load("orders.yml").getConfigurationSection("orders");
-        assertNotNull(orders);
-        for (String id : orders.getKeys(false)) {
-            ConfigurationSection need = orders.getConfigurationSection(id + ".need");
-            assertNotNull(need, id + " has no need");
-            for (String key : need.getKeys(false)) {
-                String[] parts = key.split("/");
-                assertTrue(parts.length == 2, key + " must be category/product");
-                assertTrue(load("categories/" + parts[0] + ".yml").contains("products." + parts[1]),
-                        key + " is not a bundled product");
-                assertTrue(need.getInt(key) > 0, key + " needs a positive amount");
+    void bundledQuestsAreValidAndPointAtBundledProducts() throws Exception {
+        YamlConfiguration yaml = load("quests.yml");
+        java.util.Map<String, ru.privatenull.pnseller.quest.Quests.Line> lines =
+                ru.privatenull.pnseller.quest.Quests.parse(yaml, java.util.logging.Logger.getLogger("test"));
+        assertTrue(lines.size() >= 4);
+        for (ru.privatenull.pnseller.quest.Quests.Line line : lines.values()) {
+            assertTrue(!line.quests().isEmpty(), line.id() + " has no quests");
+            for (String required : line.requires()) assertTrue(lines.containsKey(required), line.id() + " requires missing " + required);
+            for (ru.privatenull.pnseller.quest.Quests.Quest quest : line.quests()) {
+                for (ru.privatenull.pnseller.quest.Quests.Goal goal : quest.goals()) {
+                    assertTrue(goal.amount() > 0.0, quest.key());
+                    if (goal.product()) {
+                        String[] parts = goal.key().split("/");
+                        assertTrue(load("categories/" + parts[0] + ".yml").contains("products." + parts[1]),
+                                goal.key() + " is not a bundled product");
+                    } else if (goal.category()) {
+                        assertTrue(getClass().getResource("/categories/" + goal.categoryId() + ".yml") != null, goal.key());
+                    }
+                }
             }
         }
     }
