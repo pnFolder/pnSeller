@@ -134,6 +134,8 @@ final class QuestEditor {
                 lines(who);
             }, () -> lines(who));
         });
+        holder.set(51, commandTile("Своя команда заданий", "Ещё одна команда, открывающая окно заданий", quests().commands()),
+                (who, click) -> editCommands(who, click, quests().commands(), null, () -> lines(who)));
         holder.set(47, kit.tile(SellerDesign.EYE, "Посмотреть как игрок", EditorKit.text("Откроет окно заданий игрока"),
                 new String[0][], Icons.click("ЛКМ", "Открыть")), (who, click) -> {
             kit.click(who);
@@ -141,6 +143,39 @@ final class QuestEditor {
         });
         kit.navigation(holder, "К верстаку", who -> studio.home().open(who, 0), "Задания", "Линии заданий");
         holder.fillEmpty(kit.filler(), 0, 53);
+    }
+
+    private ItemStack commandTile(String name, String about, List<String> current) {
+        return kit.tile(SellerDesign.REWARD_COMMAND, name, EditorKit.text(about, "(без /, одно слово). /quest работает всегда"),
+                EditorKit.params("Сейчас", current.isEmpty() ? "нет" : "/" + String.join(", /", current)),
+                Icons.click("ЛКМ", "Добавить"), Icons.click("ПКМ", "Убрать последнюю"));
+    }
+
+    /** Adds a command to, or takes the last one from, the quest window ({@code lineId == null}) or a line. */
+    private void editCommands(Player who, ClickType click, List<String> current, String lineId, Runnable reopen) {
+        kit.click(who);
+        String path = lineId == null ? "commands" : linePath(lineId) + ".commands";
+        List<String> next = new ArrayList<>(current);
+        if (click == ClickType.RIGHT) {
+            if (!next.isEmpty()) next.remove(next.size() - 1);
+            edit(who, yaml -> yaml.set(path, next));
+            reopen.run();
+        } else if (click == ClickType.LEFT) {
+            kit.ask(who, "Введите команду без / (одно слово, например: zadaniya)", text -> {
+                String command = text.trim().toLowerCase(java.util.Locale.ROOT).replace("/", "");
+                if (command.isEmpty() || command.contains(" ")) {
+                    kit.fail(who, "&cКоманда должна быть одним словом.");
+                } else if (plugin.getServer().getCommandMap().getCommand(command) != null
+                        || plugin.getSellers().byCommand(command) != null
+                        || (quests().claims(command) && !current.contains(command))) {
+                    kit.fail(who, "&cКоманда /" + command + " уже занята. Придумайте другую.");
+                } else {
+                    next.add(command);
+                    edit(who, yaml -> yaml.set(path, next));
+                }
+                reopen.run();
+            }, reopen);
+        }
     }
 
     private ItemStack lineCard(Quests.Line line) {
@@ -264,6 +299,9 @@ final class QuestEditor {
                 line(who, id);
             }, () -> line(who, id));
         });
+
+        holder.set(8, commandTile("Своя команда линии", "Команда, открывающая прямо эту линию", line.commands()),
+                (who, click) -> editCommands(who, click, line.commands(), id, () -> line(who, id)));
 
         List<Quests.Quest> list = line.quests();
         for (int i = 0; i < list.size() && i < GRID_LIMIT; i++) {

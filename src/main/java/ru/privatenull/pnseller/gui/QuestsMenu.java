@@ -40,6 +40,14 @@ public final class QuestsMenu {
         show(holder, player);
     }
 
+    /** Opens one line straight away, for a command that belongs to it. */
+    public void openLine(Player player, String lineId) {
+        SellerHolder holder = new SellerHolder(SellerHolder.Kind.HUB);
+        holder.categoryId = lineId;
+        holder.productId = SINGLE;
+        show(holder, player);
+    }
+
     private void show(SellerHolder holder, Player player) {
         boolean overview = holder.categoryId == null;
         String title = overview ? "&0Задания" : "&0Задания · " + plain(lineName(holder.categoryId));

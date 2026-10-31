@@ -100,7 +100,10 @@ public final class MenuListener implements Listener {
         int space = message.indexOf(' ');
         String label = (space < 0 ? message.substring(1) : message.substring(1, space)).toLowerCase(java.util.Locale.ROOT);
         Seller seller = plugin.getSellers().byCommand(label);
-        if (seller == null) return;
+        if (seller == null) {
+            openQuests(event, label);
+            return;
+        }
         event.setCancelled(true);
         Player player = event.getPlayer();
         if (!player.hasPermission("pnseller.use")) {
@@ -108,6 +111,22 @@ public final class MenuListener implements Listener {
             return;
         }
         plugin.getMenus().openSeller(player, seller.id(), null);
+    }
+
+    /** Lets the quest window and its lines claim their own commands (the {@code commands} lists in quests.yml). */
+    private void openQuests(PlayerCommandPreprocessEvent event, String label) {
+        var quests = plugin.getQuests();
+        if (!quests.claims(label)) return;
+        event.setCancelled(true);
+        Player player = event.getPlayer();
+        if (!player.hasPermission("pnseller.use")) {
+            player.sendMessage(plugin.getMessages().text("no-permission"));
+            return;
+        }
+        var line = quests.lineByCommand(label);
+        if (line == null) plugin.getMenus().openQuests(player, null);
+        else if (line.permission().isBlank() || player.hasPermission(line.permission())) plugin.getMenus().openQuestLine(player, line.id());
+        else player.sendMessage(plugin.getMessages().text("no-permission"));
     }
 
     @EventHandler

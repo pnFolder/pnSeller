@@ -111,7 +111,7 @@ public final class Quests {
     }
 
     public record Line(String id, String name, Material icon, List<String> description, Mode mode, List<String> requires,
-                       String permission, List<Quest> quests) {
+                       String permission, List<String> commands, List<Quest> quests) {
         /** Tasks that must be done for the line to count as finished; the extra ones are a bonus on top. */
         public List<Quest> main() {
             List<Quest> result = new ArrayList<>();
@@ -145,6 +145,7 @@ public final class Quests {
     private final File file;
     private final File dataFile;
     private volatile Map<String, Line> lines = new LinkedHashMap<>();
+    private volatile List<String> commands = List.of();
     private final Map<UUID, Map<String, State>> data = new ConcurrentHashMap<>();
     private final Object saveLock = new Object();
     private volatile boolean dirty;
@@ -166,7 +167,9 @@ public final class Quests {
         File legacy = new File(plugin.getDataFolder(), "orders.yml");
         if (!file.isFile() && legacy.isFile()) migrateOrders(legacy);
         if (!file.isFile()) plugin.saveResource("quests.yml", false);
-        lines = parse(YamlConfiguration.loadConfiguration(file), plugin.getLogger());
+        YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file);
+        lines = parse(yaml, plugin.getLogger());
+        commands = commandList(yaml);
     }
 
     /** Reads the saved progress of every player; called once at startup. */
@@ -252,7 +255,7 @@ public final class Quests {
         }
         return new Line(id, section.getString("name", id), material(section.getString("icon"), Material.BOOK),
                 section.getStringList("description"), Mode.parse(section.getString("mode")),
-                List.copyOf(section.getStringList("requires")), section.getString("permission", ""), List.copyOf(quests));
+                List.copyOf(section.getStringList("requires")), section.getString("permission", ""), commandList(section), List.copyOf(quests));
     }
 
     private static Quest parseQuest(String lineId, String id, ConfigurationSection entry, Repeat defaultRepeat, Logger log) {
@@ -283,6 +286,16 @@ public final class Quests {
         return new Quest(id, lineId, entry.getString("name", id), material(entry.getString("icon"), Material.PAPER),
                 entry.getStringList("description"), Repeat.parse(entry.getString("repeat", defaultRepeat.name())),
                 entry.getBoolean("extra"), List.copyOf(goals), reward);
+    }
+
+    /** Commands (lower case, without a slash) listed under {@code commands} of a section. */
+    public static List<String> commandList(ConfigurationSection section) {
+        List<String> result = new ArrayList<>();
+        for (String command : section.getStringList("commands")) {
+            String clean = command.trim().toLowerCase(Locale.ROOT).replace("/", "");
+            if (!clean.isEmpty() && !clean.contains(" ") && !result.contains(clean)) result.add(clean);
+        }
+        return List.copyOf(result);
     }
 
     private static Material material(String name, Material fallback) {
@@ -323,6 +336,7 @@ public final class Quests {
         change.accept(yaml);
         if (!AtomicYamlStore.save(yaml, file, plugin.getLogger())) return false;
         lines = parse(yaml, plugin.getLogger());
+        commands = commandList(yaml);
         return true;
     }
 
@@ -330,6 +344,22 @@ public final class Quests {
 
     public List<Line> lines() {
         return List.copyOf(lines.values());
+    }
+
+    /** Commands that open the whole quest window, set at the top of quests.yml. */
+    public List<String> commands() {
+        return commands;
+    }
+
+    /** True when {@code label} is a command of the quest window or of one of its lines. */
+    public boolean claims(String label) {
+        return commands.contains(label) || lineByCommand(label) != null;
+    }
+
+    /** The line that opens by this command, or {@code null}. */
+    public Line lineByCommand(String label) {
+        for (Line line : lines.values()) if (line.commands().contains(label)) return line;
+        return null;
     }
 
     public Line line(String id) {

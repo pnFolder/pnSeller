@@ -89,6 +89,10 @@ public final class MenuService {
         quests.open(player, backTo);
     }
 
+    public void openQuestLine(Player player, String lineId) {
+        quests.openLine(player, lineId);
+    }
+
     public void openStudio(Player player) {
         studio.open(player);
     }
