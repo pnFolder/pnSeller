@@ -27,7 +27,7 @@ class BundledResourcesTest {
         YamlConfiguration messages = load("messages.yml");
         for (String key : List.of("prefix", "no-permission", "only-player", "player-not-found",
                 "no-categories", "sold", "sold-many", "nothing-to-sell", "product-disabled", "category-no-permission",
-                "currency-unavailable", "limit-reached", "server-limit-reached", "budget-empty", "payout-too-small", "sale-cancelled", "sale-failed",
+                "currency-unavailable", "limit-reached", "order-done", "server-limit-reached", "budget-empty", "payout-too-small", "sale-cancelled", "sale-failed",
                 "reloaded", "reload-failed", "prompt", "prompt-cancel",
                 "prompt-cancelled", "editor-line", "sold-line", "sold-more", "sold-actionbar", "deposit-rejected",
                 "deposit-full", "seller-not-found", "seller-no-permission", "hand-empty", "hand-not-sellable",
@@ -87,6 +87,23 @@ class BundledResourcesTest {
             for (String id : products.getKeys(false)) {
                 assertTrue(products.contains(id + ".item.material"), file + " " + id);
                 assertTrue(products.getDouble(id + ".price") > 0.0, file + " " + id);
+            }
+        }
+    }
+
+    @Test
+    void bundledOrdersPointAtBundledProducts() throws Exception {
+        ConfigurationSection orders = load("orders.yml").getConfigurationSection("orders");
+        assertNotNull(orders);
+        for (String id : orders.getKeys(false)) {
+            ConfigurationSection need = orders.getConfigurationSection(id + ".need");
+            assertNotNull(need, id + " has no need");
+            for (String key : need.getKeys(false)) {
+                String[] parts = key.split("/");
+                assertTrue(parts.length == 2, key + " must be category/product");
+                assertTrue(load("categories/" + parts[0] + ".yml").contains("products." + parts[1]),
+                        key + " is not a bundled product");
+                assertTrue(need.getInt(key) > 0, key + " needs a positive amount");
             }
         }
     }

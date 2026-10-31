@@ -60,7 +60,7 @@ final class DecorEditor {
             render(holder, who, key);
         });
 
-        holder.set(12, kit.tile(SellerDesign.TITLE, "Название", EditorKit.text("Пробел - без названия"),
+        holder.set(12, kit.tile(SellerDesign.NAME_TAG, "Название", EditorKit.text("Пробел - без названия"),
                 EditorKit.params("Сейчас", nameOf(decor)), Icons.click("ЛКМ", "Изменить")), (who, click) -> {
             kit.click(who);
             kit.ask(who, "Введите название кнопки (пробел - без названия)", text -> {
@@ -90,14 +90,14 @@ final class DecorEditor {
             }
         });
 
-        holder.set(16, kit.tile(SellerDesign.TOGGLE, "Закрывать меню", EditorKit.text("Закрыть окно после клика"),
+        holder.set(16, kit.tile(SellerDesign.GEAR, "Закрывать меню", EditorKit.text("Закрыть окно после клика"),
                 EditorKit.params("Сейчас", EditorKit.onOff(decor.close())), Icons.click("ЛКМ", "Переключить")), (who, click) -> {
             plugin.getSellers().edit(id, yaml -> yaml.set(path + ".close", !decor.close()));
             kit.click(who);
             render(holder, who, key);
         });
 
-        holder.set(28, kit.tile(SellerDesign.MENU, "Открывать скупщика", EditorKit.text("Кнопка ведёт в другого скупщика"),
+        holder.set(28, kit.tile(SellerDesign.FRAME, "Открывать скупщика", EditorKit.text("Кнопка ведёт в другого скупщика"),
                 EditorKit.params("Сейчас", decor.openSeller().isEmpty() ? "никого" : decor.openSeller()),
                 Icons.click("ЛКМ", "Указать ID"), Icons.click("ПКМ", "Убрать")), (who, click) -> {
             kit.click(who);
@@ -113,7 +113,7 @@ final class DecorEditor {
             }, () -> open(who, id, key));
         });
 
-        holder.set(34, kit.tile(Material.TNT, "Удалить кнопку", EditorKit.text("Её слоты в схеме станут пустыми"),
+        holder.set(34, kit.tile(SellerDesign.CROSS, "Удалить кнопку", EditorKit.text("Её слоты в схеме станут пустыми"),
                 new String[0][], Icons.click("ЛКМ", "Удалить")), (who, click) -> {
             List<String> rows = new ArrayList<>();
             for (String row : seller.layout().toRows()) rows.add(row.replace(key, ' '));

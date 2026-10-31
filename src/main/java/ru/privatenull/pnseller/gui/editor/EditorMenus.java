@@ -70,7 +70,7 @@ public final class EditorMenus {
     }
 
     private ItemStack back(String label) {
-        return Icons.head(SellerDesign.BACK, Icons.ACCENT + label, "", Icons.click("ЛКМ", "Вернуться"));
+        return Icons.head(SellerDesign.ARROW_LEFT, Icons.ACCENT + label, "", Icons.click("ЛКМ", "Вернуться"));
     }
 
     private static String onOff(boolean value) {
@@ -143,20 +143,20 @@ public final class EditorMenus {
             click(who);
             openHub(who);
         });
-        holder.set(48, Icons.head(SellerDesign.PURCHASE, Icons.ACCENT + "Новая категория", "",
+        holder.set(48, Icons.head(SellerDesign.PLUS, Icons.ACCENT + "Новая категория", "",
                 Icons.click("ЛКМ", "Создать"), ""), (who, type) -> createCategory(who));
-        holder.set(49, Icons.head(SellerDesign.INFO, Icons.ACCENT + "Редактор скупщика", "",
+        holder.set(49, Icons.head(SellerDesign.GUIDE, Icons.ACCENT + "Редактор скупщика", "",
                 " " + Icons.TEXT + "Категорий: " + Icons.VALUE + all.size(),
                 " " + Icons.TEXT + "Товаров: " + Icons.VALUE + plugin.getRegistry().productCount(), "",
                 " " + Icons.DIM + "Изменения сохраняются сразу"));
-        holder.set(50, Icons.head(SellerDesign.TOGGLE, Icons.ACCENT + "Перезагрузить с диска", "",
+        holder.set(50, Icons.head(SellerDesign.HOURGLASS, Icons.ACCENT + "Перезагрузить с диска", "",
                 " " + Icons.DIM + "Перечитать категории, config.yml,",
                 " " + Icons.DIM + "messages.yml и gui.yml", "", Icons.click("ЛКМ", "Перезагрузить")), (who, type) -> {
             click(who);
             say(who, plugin.reloadAll() ? "&aВсё перезагружено." : "&cПерезагрузка не удалась, смотрите консоль.");
             renderCategories(holder, who);
         });
-        holder.set(52, Icons.head(SellerDesign.MENU, Icons.ACCENT + "Посмотреть как игрок", "",
+        holder.set(52, Icons.head(SellerDesign.EYE, Icons.ACCENT + "Посмотреть как игрок", "",
                 " " + Icons.DIM + "Так его видят игроки", "", Icons.click("ЛКМ", "Открыть")), (who, type) -> {
             click(who);
             plugin.getMenus().openShop(who, null);
@@ -165,7 +165,7 @@ public final class EditorMenus {
     }
 
     private ItemStack navPage(String name, int page, int pages) {
-        return Icons.head(name.equals("Назад") ? SellerDesign.BACK : SellerDesign.NEXT, Icons.ACCENT + name,
+        return Icons.head(name.equals("Назад") ? SellerDesign.ARROW_LEFT : SellerDesign.ARROW_RIGHT, Icons.ACCENT + name,
                 "", " " + Icons.TEXT + "Страница " + Icons.VALUE + page + Icons.DIM + "/" + pages);
     }
 
@@ -242,7 +242,7 @@ public final class EditorMenus {
         holder.set(4, Icons.decorate(category.icon(), category.displayName(), join(category.lore(), "",
                 " " + Icons.DIM + "Так выглядит вкладка")));
 
-        holder.set(11, Icons.head(SellerDesign.TITLE, Icons.ACCENT + "Название", join(Icons.row("Сейчас", category.displayName()), "",
+        holder.set(11, Icons.head(SellerDesign.NAME_TAG, Icons.ACCENT + "Название", join(Icons.row("Сейчас", category.displayName()), "",
                 Icons.click("ЛКМ", "Изменить")).toArray(String[]::new)), (who, type) -> {
             click(who);
             plugin.getMenus().ask(who, "Введите новое название (поддерживаются & и &#RRGGBB)", text -> {
@@ -256,14 +256,14 @@ public final class EditorMenus {
                 " " + Icons.TEXT + "Кликните по предмету в своём",
                 " " + Icons.TEXT + "инвентаре, чтобы сделать его иконкой")));
 
-        holder.set(15, Icons.head(SellerDesign.TOGGLE, Icons.ACCENT + "Видимость", join(Icons.row("Вкладка", onOff(category.enabled())), "",
+        holder.set(15, Icons.head(SellerDesign.EYE, Icons.ACCENT + "Видимость", join(Icons.row("Вкладка", onOff(category.enabled())), "",
                 Icons.click("ЛКМ", "Переключить")).toArray(String[]::new)), (who, type) -> {
             category.setEnabled(!category.enabled());
             if (save(who, category)) click(who);
             renderCategory(holder, who);
         });
 
-        holder.set(29, Icons.head(SellerDesign.DISABLED, Icons.ACCENT + "Право доступа", join(Icons.row("Сейчас",
+        holder.set(29, Icons.head(SellerDesign.LOCK, Icons.ACCENT + "Право доступа", join(Icons.row("Сейчас",
                 category.permission().isEmpty() ? "не нужно" : category.permission()), "",
                 Icons.click("ЛКМ", "Изменить"), Icons.click("ПКМ", "Убрать")).toArray(String[]::new)), (who, type) -> {
             click(who);
@@ -280,7 +280,7 @@ public final class EditorMenus {
             }, () -> openCategory(who, category.id()));
         });
 
-        holder.set(31, Icons.head(SellerDesign.CONTENT, Icons.ACCENT + "Товары", join(Icons.row("Всего", String.valueOf(category.products().size())), "",
+        holder.set(31, Icons.head(SellerDesign.CHEST, Icons.ACCENT + "Товары", join(Icons.row("Всего", String.valueOf(category.products().size())), "",
                 Icons.click("ЛКМ", "Открыть список")).toArray(String[]::new)), (who, type) -> {
             click(who);
             openProducts(who, category.id(), 0);
@@ -293,7 +293,7 @@ public final class EditorMenus {
         lore.add("");
         lore.add(Icons.click("ЛКМ", "Добавить строку"));
         lore.add(Icons.click("ПКМ", "Убрать последнюю"));
-        holder.set(33, Icons.head(SellerDesign.MENU, Icons.ACCENT + "Описание вкладки", lore.toArray(String[]::new)), (who, type) -> {
+        holder.set(33, Icons.head(SellerDesign.NAME_TAG, Icons.ACCENT + "Описание вкладки", lore.toArray(String[]::new)), (who, type) -> {
             click(who);
             if (type == ClickType.RIGHT) {
                 List<String> next = new ArrayList<>(category.lore());
@@ -315,7 +315,7 @@ public final class EditorMenus {
         int levels = plugin.getProgression().levels().size();
         String gate = category.minLevel() <= 0 ? "любой уровень"
                 : plugin.getProgression().levels().get(Math.min(levels, category.minLevel()) - 1).name() + " (№" + category.minLevel() + ")";
-        holder.set(22, Icons.item(Material.EXPERIENCE_BOTTLE, "&#F6E58DНужен уровень игрока", EditorKit.lore(
+        holder.set(22, Icons.head(SellerDesign.TROPHY, "&#F6E58DНужен уровень игрока", EditorKit.lore(
                 EditorKit.text("Категория откроется, когда игрок", "достигнет этого уровня. Остальные видят замок"),
                 EditorKit.params("Сейчас", gate), Icons.click("ЛКМ", "Уровень выше"), Icons.click("ПКМ", "Уровень ниже"))), (who, type) -> {
             int next = category.minLevel() + (type == ClickType.RIGHT ? -1 : 1);
@@ -393,7 +393,7 @@ public final class EditorMenus {
             click(who);
             openCategory(who, category.id());
         });
-        holder.set(49, Icons.head(SellerDesign.PURCHASE, Icons.ACCENT + "Добавить товар", "",
+        holder.set(49, Icons.head(SellerDesign.PLUS, Icons.ACCENT + "Добавить товар", "",
                 " " + Icons.TEXT + "Кликните по предмету в своём",
                 " " + Icons.TEXT + "инвентаре, и он появится в списке", "",
                 " " + Icons.DIM + "Цена по умолчанию: " + Icons.VALUE + number(plugin.getConfig().getDouble("selling.default-price", 1.0))));
@@ -499,7 +499,7 @@ public final class EditorMenus {
             holder.set(21 - i, stepButton(Material.RED_STAINED_GLASS_PANE, "-", step), (who, type) -> changePrice(holder, who, category, product, -delta(step, type)));
             holder.set(23 + i, stepButton(Material.LIME_STAINED_GLASS_PANE, "+", step), (who, type) -> changePrice(holder, who, category, product, delta(step, type)));
         }
-        holder.set(22, Icons.head(SellerDesign.REWARD_COINS, Icons.ACCENT + "Цена", join(
+        holder.set(22, Icons.head(SellerDesign.GOLD_INGOTS, Icons.ACCENT + "Цена", join(
                 Icons.row("За 1 шт.", plugin.formatMoney(product.currency(), product.price())), "",
                 Icons.click("ЛКМ", "Ввести точное число")).toArray(String[]::new)), (who, type) -> {
             click(who);
@@ -514,7 +514,7 @@ public final class EditorMenus {
             }, () -> openProduct(who, category.id(), product.id()));
         });
 
-        holder.set(29, Icons.head(SellerDesign.REWARD_POINTS, Icons.ACCENT + "Валюта", join(
+        holder.set(29, Icons.head(SellerDesign.DIAMOND, Icons.ACCENT + "Валюта", join(
                 Icons.row("Сейчас", currency.id() + (currency.available() ? "" : " (недоступна)")), "",
                 " " + Icons.DIM + "Vault — деньги, PlayerPoints — поинты", "",
                 Icons.click("ЛКМ", "Сменить")).toArray(String[]::new)), (who, type) -> {
@@ -526,7 +526,7 @@ public final class EditorMenus {
             renderProduct(holder, who);
         });
 
-        holder.set(31, Icons.head(SellerDesign.TOGGLE, Icons.ACCENT + "Сравнение предметов", join(
+        holder.set(31, Icons.head(SellerDesign.GEAR, Icons.ACCENT + "Сравнение предметов", join(
                 Icons.row("Сейчас", product.match() == MatchMode.MATERIAL ? "по материалу" : "точное совпадение"), "",
                 " " + Icons.DIM + "По материалу — любой предмет этого типа",
                 " " + Icons.DIM + "Точное — имя, описание и чары совпадают", "",
@@ -536,7 +536,7 @@ public final class EditorMenus {
             renderProduct(holder, who);
         });
 
-        holder.set(33, Icons.head(SellerDesign.NO_KEYS, Icons.ACCENT + "Лимит в день", join(
+        holder.set(33, Icons.head(SellerDesign.HOURGLASS, Icons.ACCENT + "Лимит в день", join(
                 Icons.row("Сейчас", product.hasDailyLimit() ? product.dailyLimit() + " шт." : "без лимита"), "",
                 " " + Icons.DIM + "На каждого игрока, сбрасывается в полночь", "",
                 Icons.click("ЛКМ", "Изменить"), Icons.click("ПКМ", "Убрать лимит")).toArray(String[]::new)), (who, type) -> {
@@ -558,7 +558,7 @@ public final class EditorMenus {
             }, () -> openProduct(who, category.id(), product.id()));
         });
 
-        holder.set(35, Icons.item(Material.BEACON, "&#F6E58DЛимит на весь сервер", join(
+        holder.set(35, Icons.head(SellerDesign.VAULT, "&#F6E58DЛимит на весь сервер", join(
                 Icons.row("Сейчас", product.serverLimit() > 0 ? product.serverLimit() + " шт. в день" : "без лимита"),
                 "", " " + Icons.DIM + "Сколько штук в день могут сдать ВСЕ игроки", " " + Icons.DIM + "вместе. Потом - до полуночи нельзя", "",
                 Icons.click("ЛКМ", "Ввести число"), Icons.click("ПКМ", "Убрать лимит"))), (who, type) -> {
@@ -580,7 +580,7 @@ public final class EditorMenus {
             }, () -> openProduct(who, category.id(), product.id()));
         });
 
-        holder.set(38, Icons.head(SellerDesign.TOGGLE, Icons.ACCENT + "Статус", join(
+        holder.set(38, Icons.head(SellerDesign.GEAR, Icons.ACCENT + "Статус", join(
                 Icons.row("Товар", onOff(product.enabled())), "", Icons.click("ЛКМ", "Переключить")).toArray(String[]::new)), (who, type) -> {
             product.setEnabled(!product.enabled());
             if (save(who, category)) click(who);
@@ -617,7 +617,7 @@ public final class EditorMenus {
             }
         });
 
-        holder.set(42, Icons.item(Material.TNT, Icons.BAD + "Удалить товар", "", Icons.click("ЛКМ", "Удалить")), (who, type) ->
+        holder.set(42, Icons.head(SellerDesign.CROSS, Icons.BAD + "Удалить товар", "", Icons.click("ЛКМ", "Удалить")), (who, type) ->
                 confirmProductDelete(who, category, product, () -> openProducts(who, category.id(), 0)));
 
         holder.onBottomClick((who, item) -> {
@@ -657,8 +657,8 @@ public final class EditorMenus {
     private void confirm(Player player, String question, List<String> details, Runnable yes, Runnable no) {
         SellerHolder holder = open(player, 27, "&0Подтверждение", new SellerHolder(SellerHolder.Kind.EDITOR));
         holder.set(13, Icons.item(Material.PAPER, Icons.WARN + question, details));
-        holder.set(11, Icons.item(Material.LIME_CONCRETE, "&aПодтвердить", "", Icons.click("ЛКМ", "Да")), (who, type) -> yes.run());
-        holder.set(15, Icons.item(Material.RED_CONCRETE, "&cОтмена", "", Icons.click("ЛКМ", "Нет")), (who, type) -> no.run());
+        holder.set(11, Icons.head(SellerDesign.PLUS, "&aПодтвердить", "", Icons.click("ЛКМ", "Да")), (who, type) -> yes.run());
+        holder.set(15, Icons.head(SellerDesign.CROSS, "&cОтмена", "", Icons.click("ЛКМ", "Нет")), (who, type) -> no.run());
         holder.fillEmpty(Icons.filler(Material.BLACK_STAINED_GLASS_PANE), 0, 26);
         plugin.openGui(player, holder.getInventory());
     }

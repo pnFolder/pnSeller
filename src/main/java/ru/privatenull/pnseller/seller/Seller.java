@@ -23,10 +23,6 @@ public final class Seller {
         AUTO,
         /** Products pinned to slots by the admin. */
         MANUAL,
-        /** Only the products that are in demand right now, from every category. */
-        HOT,
-        /** Only the products the player carries, best payout first. */
-        INVENTORY,
         /** Every product, the ones that pay best right now (market and demand) first. */
         MARKET;
 

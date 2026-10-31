@@ -93,6 +93,10 @@ public final class SellerRegistry {
         if (products != null) {
             for (String productId : products.getKeys(false)) {
                 ConfigurationSection section = products.getConfigurationSection(productId);
+                if (!productId.matches("[^\\s./|]+")) {
+                    plugin.getLogger().warning("Товар " + id + "/" + productId + " пропущен: id не должен содержать пробелы и . / |");
+                    continue;
+                }
                 SellerProduct product = section == null ? null : readProduct(id, productId, section);
                 if (product != null) category.add(product);
             }

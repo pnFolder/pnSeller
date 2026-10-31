@@ -15,7 +15,7 @@ layout:
     - '#PPPPPPP#'
     - '#PPPPPPP#'
     - '+#######+'
-    - '<#+#A#+R>'
+    - '<#+QA#+R>'
 items:
   '#':
     material: BLACK_STAINED_GLASS_PANE

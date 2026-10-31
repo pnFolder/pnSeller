@@ -42,7 +42,7 @@ layout:
     - 'PPPPPPPPP'
     - 'PPPPPPPPP'
     - 'PPPPPPPPP'
-    - '<ES#IR#A>'
+    - '<ESQIR#A>'
 
 # Украшения и свои кнопки. Ключ - один символ из схемы.
 # commands: [player] команда от игрока, [console] от консоли, {player} - ник.

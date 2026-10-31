@@ -15,7 +15,7 @@ layout:
     - 'PPPPPPPPP'
     - 'PPPPPPPPP'
     - 'PPPPPPPPP'
-    - '<ES#IRA#>'
+    - '<ESQIRA#>'
 items:
   '#':
     material: GRAY_STAINED_GLASS_PANE

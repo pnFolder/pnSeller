@@ -26,6 +26,7 @@ public final class Layout {
     public static final char CONFIRM = 'C';
     public static final char AUTO = 'R';
     public static final char LINK = 'N';
+    public static final char ORDERS = 'Q';
     /** Empty cell: nothing is drawn there. */
     public static final char EMPTY = ' ';
 

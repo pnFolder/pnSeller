@@ -66,6 +66,13 @@ public final class MenuKit {
                 });
             }
         }
+        for (int slot : layout.slots(Layout.ORDERS)) {
+            holder.set(slot, Icons.head(SellerDesign.TROPHY, gui.raw("shop.orders.name"),
+                    gui.lines("shop.orders.lore").toArray(String[]::new)), (who, click) -> {
+                plugin.playSound(who, "click");
+                plugin.getMenus().openOrders(who, seller.id());
+            });
+        }
         boolean auto = plugin.getStats().autoSell(player.getUniqueId());
         for (int slot : layout.slots(Layout.AUTO)) {
             holder.set(slot, Icons.head(SellerDesign.TOGGLE, gui.raw("shop.auto.name"),

@@ -80,8 +80,7 @@ public final class Studio {
 
     /** One line that tells what the seller's menu is: kind and size. */
     static String schemeName(Seller seller) {
-        String kind = seller.shelf() == Seller.Shelf.HOT ? "горячий рынок" : seller.shelf() == Seller.Shelf.INVENTORY ? "быстрая сдача"
-                : seller.shelf() == Seller.Shelf.MARKET ? "биржа"
+        String kind = seller.shelf() == Seller.Shelf.MARKET ? "биржа"
                 : seller.manual() ? "витрина" : switch (seller.type()) {
             case SHOP -> "магазин";
             case DEPOSIT -> "положи и продай";

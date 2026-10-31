@@ -74,18 +74,18 @@ final class Showcase {
             }
         }
         String id = seller.id();
-        holder.set(46, kit.tile(Material.ITEM_FRAME, "Как пользоваться витриной",
+        holder.set(46, kit.tile(SellerDesign.GUIDE, "Как пользоваться витриной",
                 EditorKit.text("1. Кликните по слоту товара", "2. Кликните предметом в своём инвентаре", "ПКМ по слоту - открепить"),
                 EditorKit.params("Закреплено", seller.pins().size() + " из " + layout.slots(Layout.PRODUCT).size())));
         if (maxOffset > 0) {
-            holder.set(49, kit.tile(Material.SPECTRAL_ARROW, "Прокрутка", EditorKit.text("Другая часть меню"), new String[0][],
+            holder.set(49, kit.tile(SellerDesign.ARROW_RIGHT, "Прокрутка", EditorKit.text("Другая часть меню"), new String[0][],
                     Icons.click("ЛКМ", "Переключить")), (who, click) -> {
                 holder.page = holder.page == 0 ? maxOffset : 0;
                 kit.click(who);
                 render(holder, who);
             });
         }
-        holder.set(47, kit.tile(Material.TNT, "Открепить всё", EditorKit.text("Очистить витрину"), new String[0][],
+        holder.set(47, kit.tile(SellerDesign.CROSS, "Открепить всё", EditorKit.text("Очистить витрину"), new String[0][],
                 Icons.click("ЛКМ", "Очистить")), (who, click) -> {
             plugin.getSellers().edit(id, yaml -> yaml.set("pins", null));
             holder.signature = 0;
@@ -93,7 +93,7 @@ final class Showcase {
             plugin.getMenus().shop().refreshOpen();
             render(holder, who);
         });
-        holder.set(51, kit.tile(SellerDesign.MENU, "Посмотреть как игрок", EditorKit.text("Откроет витрину"), new String[0][],
+        holder.set(51, kit.tile(SellerDesign.EYE, "Посмотреть как игрок", EditorKit.text("Откроет витрину"), new String[0][],
                 Icons.click("ЛКМ", "Открыть")), (who, click) -> {
             kit.click(who);
             plugin.getMenus().openSeller(who, id, null);

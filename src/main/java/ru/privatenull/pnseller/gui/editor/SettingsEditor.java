@@ -391,7 +391,7 @@ final class SettingsEditor {
         for (int i = 0; i < Math.min(levels.size(), 45); i++) {
             int index = i;
             Map<String, Object> level = levels.get(i);
-            holder.set(i, Icons.item(Material.EXPERIENCE_BOTTLE, Icons.ACCENT + level.get("name"), EditorKit.join(List.of(""),
+            holder.set(i, Icons.head(SellerDesign.TROPHY, Icons.ACCENT + level.get("name"), EditorKit.join(List.of(""),
                     " " + Icons.TEXT + "Нужно продать: " + Icons.VALUE + level.get("sold"),
                     " " + Icons.TEXT + "Множитель: " + Icons.VALUE + "x" + EditorKit.number((Double) level.get("multiplier")), "",
                     Icons.click("ЛКМ", "Название"), Icons.click("ПКМ", "Множитель"),
@@ -438,7 +438,7 @@ final class SettingsEditor {
             kit.click(who);
             open(who);
         });
-        holder.set(49, Icons.head(SellerDesign.PURCHASE, Icons.ACCENT + "Новый уровень", "",
+        holder.set(49, Icons.head(SellerDesign.PLUS, Icons.ACCENT + "Новый уровень", "",
                 Icons.click("ЛКМ", "Добавить")), (who, click) -> kit.ask(who, "Введите название нового уровня", text -> {
             long last = levels.isEmpty() ? 0L : (Long) levels.get(levels.size() - 1).get("sold");
             double lastMultiplier = levels.isEmpty() ? 1.0 : (Double) levels.get(levels.size() - 1).get("multiplier");
@@ -469,7 +469,7 @@ final class SettingsEditor {
         for (int i = 0; i < Math.min(ids.size(), 45); i++) {
             String id = ids.get(i);
             String base = "multipliers." + id;
-            holder.set(i, Icons.item(Material.GOLD_NUGGET, Icons.ACCENT + id, EditorKit.join(List.of(""),
+            holder.set(i, Icons.head(SellerDesign.PERCENT, Icons.ACCENT + id, EditorKit.join(List.of(""),
                     " " + Icons.TEXT + "Право: " + Icons.VALUE + plugin.getConfig().getString(base + ".permission", "-"),
                     " " + Icons.TEXT + "Множитель: " + Icons.VALUE + "x" + EditorKit.number(plugin.getConfig().getDouble(base + ".value", 1.0)), "",
                     Icons.click("ЛКМ", "Право"), Icons.click("ПКМ", "Множитель"), Icons.click("Q", "Удалить"))), (who, click) -> {
@@ -499,7 +499,7 @@ final class SettingsEditor {
             kit.click(who);
             open(who);
         });
-        holder.set(49, Icons.head(SellerDesign.PURCHASE, Icons.ACCENT + "Новый множитель", "",
+        holder.set(49, Icons.head(SellerDesign.PLUS, Icons.ACCENT + "Новый множитель", "",
                 Icons.click("ЛКМ", "Добавить")), (who, click) -> kit.ask(who, "Введите название группы, например vip", text -> {
             String id = text.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9_-]", "");
             if (id.isEmpty() || plugin.getConfig().contains("multipliers." + id)) {
@@ -540,7 +540,7 @@ final class SettingsEditor {
         holder.clear();
         var progression = plugin.getProgression();
         boolean global = progression.globalBooster() > 1.0;
-        holder.set(4, Icons.head(SellerDesign.REWARD_COINS, Icons.ACCENT + "Бустер для всех", EditorKit.join(
+        holder.set(4, Icons.head(SellerDesign.PERCENT, Icons.ACCENT + "Бустер для всех", EditorKit.join(
                 Icons.row("Сейчас", global ? "x" + EditorKit.number(progression.globalBooster()) + ", осталось "
                         + TimeText.format(progression.globalBoosterLeftMillis()) : "нет"), "",
                 Icons.click("ЛКМ", "Включить"), Icons.click("ПКМ", "Сбросить")).toArray(String[]::new)), (who, click) -> {

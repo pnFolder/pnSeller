@@ -48,6 +48,7 @@ final class Canvas {
             new Role(Layout.CONFIRM, Material.LIME_CONCRETE, "Кнопка продажи", "Продаёт всё, что лежит в меню", SellerType.DEPOSIT),
             new Role(Layout.LINK, Material.ENDER_EYE, "Кнопка скупщика", "Открывает другого скупщика", SellerType.HUB),
             new Role(Layout.INFO, Material.BOOK, "Статистика", "Уровень, бустеры, множитель", ALL),
+            new Role(Layout.ORDERS, Material.WRITABLE_BOOK, "Заказы", "Ежедневные заказы и наборы", ALL),
             new Role(Layout.AUTO, Material.REPEATER, "Авто-скупщик", "Включает и выключает автопродажу", ALL),
             new Role(Layout.EDITOR, Material.COMPARATOR, "Студия", "Только для админов", ALL),
             new Role(Layout.CLOSE, Material.BARRIER, "Закрыть", "Закрывает меню", ALL),
@@ -119,30 +120,30 @@ final class Canvas {
             kit.click(who);
             openPalette(who, id);
         });
-        holder.set(47, kit.tile(SellerDesign.CONTENT, "Выбрать инструмент",
+        holder.set(47, kit.tile(SellerDesign.BRUSH, "Выбрать инструмент",
                 EditorKit.text("Все роли слотов и ваши кнопки"), new String[0][], Icons.click("ЛКМ", "Открыть")), (who, click) -> {
             kit.click(who);
             openPalette(who, id);
         });
-        holder.set(48, kit.tile(Material.LADDER, "Рядов: " + layout.rows(),
+        holder.set(48, kit.tile(SellerDesign.GEAR, "Рядов: " + layout.rows(),
                 EditorKit.text("Высота меню от 1 до 6 рядов"), new String[0][],
                 Icons.click("ЛКМ", "Добавить ряд"), Icons.click("ПКМ", "Убрать последний ряд")), (who, click) -> {
             changeRows(who, seller, click == ClickType.RIGHT ? -1 : 1);
             render(holder, who);
         });
         if (maxOffset > 0) {
-            holder.set(49, kit.tile(Material.SPECTRAL_ARROW, "Прокрутка", EditorKit.text("В меню шесть рядов, показано пять"),
+            holder.set(49, kit.tile(SellerDesign.ARROW_RIGHT, "Прокрутка", EditorKit.text("В меню шесть рядов, показано пять"),
                     EditorKit.params("Сверху ряд", String.valueOf(holder.page + 1)), Icons.click("ЛКМ", "Другая часть меню")), (who, click) -> {
                 holder.page = holder.page == 0 ? maxOffset : 0;
                 kit.click(who);
                 render(holder, who);
             });
         } else {
-            holder.set(49, kit.tile(SellerDesign.INFO, "Как рисовать",
+            holder.set(49, kit.tile(SellerDesign.GUIDE, "Как рисовать",
                     EditorKit.text("Кликните по предмету в своём инвентаре -", "он станет кистью (кнопкой или украшением).",
                             "Потом кликайте по слотам меню"), new String[0][]));
         }
-        holder.set(50, kit.tile(Material.STRUCTURE_VOID, "Очистить всё",
+        holder.set(50, kit.tile(SellerDesign.CROSS, "Очистить всё",
                 EditorKit.text("Сделать все слоты пустыми"), new String[0][], Icons.click("ЛКМ", "Очистить")), (who, click) ->
                 kit.confirm(who, "Очистить схему скупщика " + id + "?", List.of(" " + Icons.DIM + "Откатить можно в верстаке"), () -> {
                     List<String> rows = new ArrayList<>();
@@ -150,18 +151,18 @@ final class Canvas {
                     savePattern(who, seller, rows);
                     open(who, id);
                 }, () -> open(who, id)));
-        holder.set(51, kit.tile(Material.TNT, "Сбросить схему",
+        holder.set(51, kit.tile(SellerDesign.CROSS, "Сбросить схему",
                 EditorKit.text("Вернуть стандартную схему типа"), EditorKit.params("Тип", Studio.typeName(seller.type())),
                 Icons.click("ЛКМ", "Сбросить")), (who, click) -> {
             if (savePattern(who, seller, SellerBook.patternOf(seller.type()))) kit.ok(who);
             render(holder, who);
         });
-        holder.set(52, kit.tile(SellerDesign.MENU, "Посмотреть как игрок",
+        holder.set(52, kit.tile(SellerDesign.EYE, "Посмотреть как игрок",
                 EditorKit.text("Откроет меню, как его видят игроки"), new String[0][], Icons.click("ЛКМ", "Открыть")), (who, click) -> {
             kit.click(who);
             plugin.getMenus().openSeller(who, id, null);
         });
-        holder.set(53, Icons.head(SellerDesign.DISABLED, Icons.ACCENT + "Закрыть", "", Icons.click("ЛКМ", "Закрыть меню")),
+        holder.set(53, Icons.head(SellerDesign.CROSS, Icons.ACCENT + "Закрыть", "", Icons.click("ЛКМ", "Закрыть меню")),
                 (who, click) -> who.closeInventory());
 
         holder.onBottomClick((who, item) -> takeItem(holder, who, seller, item));
@@ -355,10 +356,10 @@ final class Canvas {
                 }
             });
         }
-        holder.set(4, kit.tile(SellerDesign.CONTENT, "Выбрать инструмент",
+        holder.set(4, kit.tile(SellerDesign.BRUSH, "Выбрать инструмент",
                 EditorKit.text("Выберите кисть, потом красьте слоты на холсте.", "Своя кнопка: кликните предметом из инвентаря"),
                 new String[0][]));
-        holder.set(46, kit.tile(SellerDesign.PURCHASE, "Своя кнопка из руки",
+        holder.set(46, kit.tile(SellerDesign.PLUS, "Своя кнопка из руки",
                 EditorKit.text("Или кликните по любому предмету", "в своём инвентаре"), new String[0][]));
         holder.onBottomClick((who, item) -> {
             if (!ItemFactory.isRealItem(item)) return;

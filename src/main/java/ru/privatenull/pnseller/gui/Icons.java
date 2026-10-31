@@ -39,6 +39,10 @@ public final class Icons {
         return item(material, name, List.of(lore));
     }
 
+    public static ItemStack head(String texture, String name, List<String> lore) {
+        return head(texture, name, lore.toArray(String[]::new));
+    }
+
     public static ItemStack head(String texture, String name, String... lore) {
         if (!texturedHeads) return item(SellerDesign.materialFor(texture), name, List.of(lore));
         return decorate(SellerDesign.head(texture, ColorUtil.colorize(name)), name, List.of(lore));

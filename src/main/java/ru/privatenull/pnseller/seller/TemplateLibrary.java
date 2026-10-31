@@ -27,7 +27,7 @@ public final class TemplateLibrary {
         this.directory = new File(plugin.getDataFolder(), "templates");
     }
 
-    private static final String BUNDLE_VERSION = "5";
+    private static final String BUNDLE_VERSION = "6";
 
     /** Adds bundled templates that are missing; an edited or deleted-on-purpose file is never overwritten twice. */
     public void installDefaults() {

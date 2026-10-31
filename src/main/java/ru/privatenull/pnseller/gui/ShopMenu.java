@@ -158,7 +158,7 @@ public final class ShopMenu {
         return levels.get(Math.max(0, Math.min(levels.size() - 1, number - 1))).name();
     }
 
-    /** What the product slots list: the open tab, or for hot and inventory shelves a pick from every category. */
+    /** What the product slots list: the open tab, or for the market shelf every category, best payout first. */
     private List<Entry> entries(Seller seller, Player player, SellerCategory selected) {
         List<Entry> result = new ArrayList<>();
         Seller.Shelf shelf = seller == null ? Seller.Shelf.AUTO : seller.shelf();
@@ -169,18 +169,10 @@ public final class ShopMenu {
         for (SellerCategory category : kit.categoriesOf(seller, player)) {
             if (plugin.getSells().isLocked(player, category)) continue;
             for (SellerProduct product : enabled(category)) {
-                if (shelf == Seller.Shelf.HOT && !plugin.getProgression().isInDemand(SellService.key(category, product))) continue;
-                if (shelf == Seller.Shelf.INVENTORY && plugin.getSells().count(player, product) <= 0) continue;
                 result.add(new Entry(category, product));
             }
         }
-        if (shelf == Seller.Shelf.MARKET) {
-            result.sort((a, b) -> Double.compare(quote(b), quote(a)));
-        }
-        if (shelf == Seller.Shelf.INVENTORY) {
-            result.sort((a, b) -> Double.compare(plugin.getSells().estimate(player, b.category(), b.product()),
-                    plugin.getSells().estimate(player, a.category(), a.product())));
-        }
+        result.sort((a, b) -> Double.compare(quote(b), quote(a)));
         return result;
     }
 
@@ -227,13 +219,8 @@ public final class ShopMenu {
         int pages = Math.max(1, (products.size() + slots.size() - 1) / slots.size());
         holder.page = Math.min(Math.max(0, holder.page), pages - 1);
         if (products.isEmpty()) {
-            Material icon = shelf == Seller.Shelf.AUTO ? Material.BARRIER : shelf == Seller.Shelf.HOT ? Material.CLOCK : Material.CHEST;
-            String name = shelf == Seller.Shelf.HOT ? "&#FFB347Сейчас нет акций" : shelf == Seller.Shelf.INVENTORY ? "&#FFB347Нечего продавать"
-                    : gui.raw("shop.empty.name");
-            List<String> lore = shelf == Seller.Shelf.HOT ? List.of("", " &#69747E Товары в повышенном спросе появятся", " &#69747E здесь, когда спрос сменится")
-                    : shelf == Seller.Shelf.INVENTORY ? List.of("", " &#69747E В вашем инвентаре нет предметов,", " &#69747E которые покупает скупщик")
-                    : gui.lines("shop.empty.lore");
-            holder.set(slots.get(slots.size() / 2), Icons.item(icon, name, lore));
+            Material icon = shelf == Seller.Shelf.AUTO ? Material.BARRIER : Material.CHEST;
+            holder.set(slots.get(slots.size() / 2), Icons.item(icon, gui.raw("shop.empty.name"), gui.lines("shop.empty.lore")));
             return;
         }
         int first = holder.page * slots.size();

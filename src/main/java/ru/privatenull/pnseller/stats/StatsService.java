@@ -56,6 +56,11 @@ public final class StatsService {
             ConfigurationSection today = entry.getConfigurationSection("today.counters");
             if (today != null) for (String product : today.getKeys(false)) counters.put(product, today.getInt(product));
             stats.restoreDay(entry.getString("today.date", ""), counters);
+            ConfigurationSection earnedNow = entry.getConfigurationSection("today.earned");
+            if (earnedNow != null) for (String product : earnedNow.getKeys(false)) {
+                stats.todayEarned().put(product, earnedNow.getDouble(product));
+            }
+            stats.todayClaimed().addAll(entry.getStringList("today.claimed"));
             stats.setBooster(entry.getDouble("booster.multiplier", 1.0), entry.getLong("booster.until", 0L));
             stats.setAutoSell(entry.getBoolean("auto-sell", false));
             players.put(id, stats);
@@ -85,6 +90,31 @@ public final class StatsService {
         synchronized (stats) {
             return stats.soldToday(productKey, LocalDate.now());
         }
+    }
+
+    public double earnedToday(UUID id, String productKey) {
+        PlayerStats stats = players.get(id);
+        if (stats == null) return 0.0;
+        synchronized (stats) {
+            return stats.earnedToday(productKey, LocalDate.now());
+        }
+    }
+
+    public boolean orderClaimed(UUID id, String orderId) {
+        PlayerStats stats = players.get(id);
+        if (stats == null) return false;
+        synchronized (stats) {
+            return stats.claimed(orderId, LocalDate.now());
+        }
+    }
+
+    public void markOrderClaimed(UUID id, String orderId) {
+        PlayerStats stats = of(id);
+        synchronized (stats) {
+            stats.rollDay(LocalDate.now());
+            stats.todayClaimed().add(orderId);
+        }
+        dirty = true;
     }
 
     public long soldItems(UUID id) {
@@ -170,6 +200,9 @@ public final class StatsService {
                 target.set("today.date", stats.day());
                 ConfigurationSection counters = target.createSection("today.counters");
                 stats.todayCounters().forEach(counters::set);
+                ConfigurationSection earnedNow = target.createSection("today.earned");
+                stats.todayEarned().forEach(earnedNow::set);
+                target.set("today.claimed", new java.util.ArrayList<>(stats.todayClaimed()));
                 if (stats.boosterUntil() > System.currentTimeMillis()) {
                     target.set("booster.multiplier", stats.boosterMultiplier());
                     target.set("booster.until", stats.boosterUntil());

@@ -103,7 +103,10 @@ public final class MarketService {
         long now = System.currentTimeMillis();
         for (String key : entries.keySet()) {
             double value = pressure(key, now);
-            if (value <= 0.5) continue;
+            if (value <= 0.5) {
+                entries.remove(key);
+                continue;
+            }
             String path = "pressure." + key.replace('/', '|');
             yaml.set(path + ".value", Math.round(value * 10.0) / 10.0);
             yaml.set(path + ".updated", now);

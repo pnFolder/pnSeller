@@ -58,6 +58,7 @@ public final class PnSellerPlugin extends JavaPlugin {
     private StatsService stats;
     private ru.privatenull.pnseller.shop.MarketService market;
     private ru.privatenull.pnseller.shop.ServerLimits limits;
+    private ru.privatenull.pnseller.shop.Orders orders;
     private SellService sells;
     private MenuService menus;
     private GuiUpdateService guiUpdates;
@@ -126,6 +127,8 @@ public final class PnSellerPlugin extends JavaPlugin {
         market.load();
         limits = new ru.privatenull.pnseller.shop.ServerLimits(this);
         limits.load();
+        orders = new ru.privatenull.pnseller.shop.Orders(this);
+        orders.load();
         sells = new SellService(this);
         menus = new MenuService(this);
 
@@ -187,6 +190,7 @@ public final class PnSellerPlugin extends JavaPlugin {
             sellers.reload();
             templates.reload();
             progression.reload();
+            orders.load();
             boolean loaded = registry.reload();
             progression.rotateDemand();
             return loaded;
@@ -200,6 +204,10 @@ public final class PnSellerPlugin extends JavaPlugin {
 
     public PluginTasks tasks() {
         return tasks;
+    }
+
+    public ru.privatenull.pnseller.shop.Orders getOrders() {
+        return orders;
     }
 
     public Texts getMessages() {
