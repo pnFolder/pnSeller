@@ -1,5 +1,6 @@
 package ru.privatenull.pnseller.listener;
 
+import ru.privatenull.pnseller.integration.Log;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -60,7 +61,7 @@ public final class MenuListener implements Listener {
                         || event.getClick() == org.bukkit.event.inventory.ClickType.SHIFT_LEFT)) handler.accept(player, item.clone());
             }
         } catch (RuntimeException failure) {
-            plugin.getLogger().log(Level.WARNING, "Ошибка в меню pnSeller", failure);
+            Log.error("Ошибка в меню pnSeller", failure);
             plugin.reportError(failure, "menu-click");
             player.closeInventory();
         }
@@ -79,7 +80,7 @@ public final class MenuListener implements Listener {
         try {
             handler.run();
         } catch (RuntimeException failure) {
-            plugin.getLogger().log(Level.WARNING, "Ошибка при закрытии меню pnSeller", failure);
+            Log.error("Ошибка при закрытии меню pnSeller", failure);
             plugin.reportError(failure, "menu-close");
         }
     }

@@ -1,5 +1,6 @@
 package ru.privatenull.pnseller.seller;
 
+import ru.privatenull.pnseller.integration.Log;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 import ru.privatenull.pnseller.support.config.AtomicYamlStore;
@@ -43,7 +44,7 @@ public final class TemplateLibrary {
         try {
             java.nio.file.Files.writeString(marker.toPath(), BUNDLE_VERSION);
         } catch (java.io.IOException failure) {
-            plugin.getLogger().log(Level.WARNING, "Не удалось записать templates/.bundle", failure);
+            Log.error("Не удалось записать templates/.bundle", failure);
         }
     }
 
@@ -57,7 +58,7 @@ public final class TemplateLibrary {
             try {
                 loaded.put(id, new Template(id, YamlConfiguration.loadConfiguration(file)));
             } catch (RuntimeException failure) {
-                plugin.getLogger().log(Level.WARNING, "Схема " + file.getName() + " не загружена", failure);
+                Log.error("Схема " + file.getName() + " не загружена", failure);
             }
         }
         templates = loaded;

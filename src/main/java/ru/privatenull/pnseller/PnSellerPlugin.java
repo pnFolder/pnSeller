@@ -1,5 +1,6 @@
 package ru.privatenull.pnseller;
 
+import ru.privatenull.pnseller.integration.Log;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.inventory.Inventory;
@@ -70,22 +71,21 @@ public final class PnSellerPlugin extends JavaPlugin {
         try {
             pnLibraryReady = PnLibraryBootstrap.ensureInstalled(this, PnLibraryRuntime.MINIMUM_VERSION);
         } catch (Throwable failure) {
-            getLogger().log(Level.SEVERE,
-                    "Не удалось автоматически подготовить pnLibrary. pnSeller не будет запущен.", failure);
+            Log.error("Не удалось автоматически подготовить pnLibrary. pnSeller не будет запущен.", failure);
         }
     }
 
     @Override
     public void onEnable() {
         if (!pnLibraryReady) {
-            getLogger().severe("pnLibrary не подготовлена: проверьте доступ к GitHub и ошибку загрузки выше.");
+            Log.error("pnLibrary не подготовлена: проверьте доступ к GitHub и ошибку загрузки выше.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
         try {
             pnRuntime = PnLibraryRuntime.connect(this);
         } catch (Throwable failure) {
-            getLogger().log(Level.SEVERE, "pnLibrary не удалось включить или подключить к pnSeller.", failure);
+            Log.error("pnLibrary не удалось включить или подключить к pnSeller.", failure);
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -95,7 +95,7 @@ public final class PnSellerPlugin extends JavaPlugin {
         reloadConfig();
         Icons.setTexturedHeads(getConfig().getBoolean("gui.textured-heads", true));
         catalog = ItemCatalog.forServer(ServerVersion.current());
-        getLogger().info("Minecraft " + ServerVersion.current() + ": каталог предметов знает "
+        Log.info("Minecraft " + ServerVersion.current() + ": каталог предметов знает "
                 + catalog.knownCount() + " материалов с ограничением по версии.");
         installExamples();
 
@@ -178,7 +178,7 @@ public final class PnSellerPlugin extends JavaPlugin {
             try {
                 closingRuntime.close();
             } catch (Exception exception) {
-                getLogger().log(Level.WARNING, "Не удалось корректно закрыть контекст pnLibrary", exception);
+                Log.error("Не удалось корректно закрыть контекст pnLibrary", exception);
             }
         }
     }
@@ -202,7 +202,7 @@ public final class PnSellerPlugin extends JavaPlugin {
             progression.rotateDemand();
             return loaded;
         } catch (RuntimeException failure) {
-            getLogger().log(Level.WARNING, "Перезагрузка pnSeller не удалась", failure);
+            Log.error("Перезагрузка pnSeller не удалась", failure);
             return false;
         }
     }
@@ -411,7 +411,7 @@ public final class PnSellerPlugin extends JavaPlugin {
         try {
             itemLocalization = ItemLocalization.load(configured);
         } catch (IllegalArgumentException exception) {
-            getLogger().warning("Неизвестная локализация предметов '" + configured + "', используется ru_ru.");
+            Log.warning("Неизвестная локализация предметов '" + configured + "', используется ru_ru.");
             itemLocalization = ItemLocalization.load(MinecraftLocale.RU_RU);
         }
     }

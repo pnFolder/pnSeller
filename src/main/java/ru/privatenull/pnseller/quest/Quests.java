@@ -1,5 +1,6 @@
 package ru.privatenull.pnseller.quest;
 
+import ru.privatenull.pnseller.integration.Log;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
@@ -325,8 +326,8 @@ public final class Quests {
         }
         if (AtomicYamlStore.save(yaml, file, plugin.getLogger())) {
             File backup = new File(plugin.getDataFolder(), "orders.yml.migrated");
-            if (!legacy.renameTo(backup)) plugin.getLogger().warning("Не удалось переименовать orders.yml после переноса.");
-            plugin.getLogger().info("Заказы из orders.yml перенесены в quests.yml (линия daily).");
+            if (!legacy.renameTo(backup)) Log.warning("Не удалось переименовать orders.yml после переноса.");
+            Log.info("Заказы из orders.yml перенесены в quests.yml (линия daily).");
         }
     }
 
@@ -554,7 +555,7 @@ public final class Quests {
             try {
                 Bukkit.dispatchCommand(Bukkit.getConsoleSender(), line);
             } catch (RuntimeException failure) {
-                plugin.getLogger().warning("Команда награды " + quest.key() + " не выполнена: " + failure.getMessage());
+                Log.error("Команда награды " + quest.key() + " не выполнена", failure);
             }
         }
         player.sendMessage(plugin.getMessages().text("quest-done", "quest", quest.name(),

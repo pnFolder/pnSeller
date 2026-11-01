@@ -63,6 +63,7 @@ public final class PnLibraryRuntime implements PnRuntime {
     public void register(RuntimeData runtimeData) {
         if (registration != null) throw new IllegalStateException("pnSeller уже зарегистрирован в pnLibrary");
         registration = runtime.getPlugins().register(owner);
+        Log.plugin(owner);
         try {
             module = registration.registerModule(MODULE_ID, builder -> builder
                     .diagnostics(owner.getDataFolder().toPath(), DiagnosticContainer.builder("pnseller")
@@ -88,6 +89,7 @@ public final class PnLibraryRuntime implements PnRuntime {
             closeRegistration();
             throw failure;
         }
+        Log.attach(owner, module);
         this.data = runtimeData;
     }
 
@@ -152,8 +154,7 @@ public final class PnLibraryRuntime implements PnRuntime {
                     .publishToPlaceholderApi(PLACEHOLDER_NAMESPACE, "version"));
             return true;
         } catch (RuntimeException | LinkageError failure) {
-            owner.getLogger().log(Level.WARNING,
-                    "Плейсхолдеры pnSeller не зарегистрированы; остальные функции работают.", failure);
+            Log.error("Плейсхолдеры pnSeller не зарегистрированы; остальные функции работают.", failure);
             return false;
         }
     }
@@ -197,14 +198,14 @@ public final class PnLibraryRuntime implements PnRuntime {
         try {
             MinecraftVersion version = MinecraftVersion.parse(serverVersion);
             if (!version.getKnown()) {
-                owner.getLogger().info("pnLibrary не знает версию сервера " + serverVersion
+                Log.info("pnLibrary не знает версию сервера " + serverVersion
                         + ", названия предметов берутся из встроенного файла.");
                 return;
             }
             TranslationRequest request = TranslationRequest.builder().version(version).locale(locale).build();
             module.getLocalization().load(request).whenComplete((bundle, failure) -> {
                 if (failure != null || bundle == null) {
-                    owner.getLogger().info("Переводы Minecraft недоступны (нет сети?), "
+                    Log.info("Переводы Minecraft недоступны (нет сети?), "
                             + "названия предметов берутся из встроенного файла.");
                     return;
                 }
@@ -265,6 +266,7 @@ public final class PnLibraryRuntime implements PnRuntime {
 
     @Override
     public void close() {
+        Log.detach();
         module = null;
         closeRegistration();
     }

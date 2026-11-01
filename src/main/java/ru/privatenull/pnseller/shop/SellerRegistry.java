@@ -1,5 +1,6 @@
 package ru.privatenull.pnseller.shop;
 
+import ru.privatenull.pnseller.integration.Log;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -42,7 +43,7 @@ public final class SellerRegistry {
     public boolean reload() {
         File[] files = directory.listFiles((dir, name) -> name.toLowerCase().endsWith(".yml"));
         if (files == null) {
-            plugin.getLogger().warning("Папка категорий недоступна: " + directory);
+            Log.warning("Папка категорий недоступна: " + directory);
             return false;
         }
         List<SellerCategory> loaded = new ArrayList<>();
@@ -52,7 +53,7 @@ public final class SellerRegistry {
                 SellerCategory category = read(file);
                 if (category != null) loaded.add(category);
             } catch (RuntimeException failure) {
-                plugin.getLogger().log(Level.WARNING, "Категория " + file.getName() + " не загружена", failure);
+                Log.error("Категория " + file.getName() + " не загружена", failure);
             }
         }
         loaded.sort(Comparator.comparingInt(SellerCategory::order).thenComparing(SellerCategory::id));
@@ -60,7 +61,7 @@ public final class SellerRegistry {
         for (SellerCategory category : loaded) next.put(category.id(), category);
         categories = next;
         if (skippedByVersion > 0) {
-            plugin.getLogger().info("Версия сервера " + catalog.server() + ": пропущено товаров, которых в ней нет: "
+            Log.info("Версия сервера " + catalog.server() + ": пропущено товаров, которых в ней нет: "
                     + skippedByVersion + ". Остальные загружены.");
         }
         return true;
@@ -75,7 +76,7 @@ public final class SellerRegistry {
         String name = file.getName();
         String id = SellerCategory.normalizeId(name.substring(0, name.length() - 4));
         if (!SellerCategory.isValidId(id)) {
-            plugin.getLogger().warning("Пропущен файл " + name + ": ID категории должен состоять из a-z, 0-9, _ и -.");
+            Log.warning("Пропущен файл " + name + ": ID категории должен состоять из a-z, 0-9, _ и -.");
             return null;
         }
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file);
@@ -94,7 +95,7 @@ public final class SellerRegistry {
             for (String productId : products.getKeys(false)) {
                 ConfigurationSection section = products.getConfigurationSection(productId);
                 if (!productId.matches("[^\\s./|]+")) {
-                    plugin.getLogger().warning("Товар " + id + "/" + productId + " пропущен: id не должен содержать пробелы и . / |");
+                    Log.warning("Товар " + id + "/" + productId + " пропущен: id не должен содержать пробелы и . / |");
                     continue;
                 }
                 SellerProduct product = section == null ? null : readProduct(id, productId, section);
@@ -121,7 +122,7 @@ public final class SellerRegistry {
         }
         ItemStack item = itemSection == null ? null : ItemFactory.fromSection(itemSection);
         if (!ItemFactory.isRealItem(item)) {
-            plugin.getLogger().warning("Товар " + categoryId + "/" + productId + " пропущен: не задан предмет.");
+            Log.warning("Товар " + categoryId + "/" + productId + " пропущен: не задан предмет.");
             return null;
         }
         SellerProduct product = new SellerProduct(productId, item);

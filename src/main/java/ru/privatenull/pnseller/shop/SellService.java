@@ -1,5 +1,6 @@
 package ru.privatenull.pnseller.shop;
 
+import ru.privatenull.pnseller.integration.Log;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -223,7 +224,7 @@ public final class SellService {
             try {
                 Bukkit.dispatchCommand(Bukkit.getConsoleSender(), line);
             } catch (RuntimeException failure) {
-                plugin.getLogger().warning("Команда товара " + key(category, product) + " не выполнена: " + failure.getMessage());
+                Log.error("Команда товара " + key(category, product) + " не выполнена", failure);
             }
         }
     }

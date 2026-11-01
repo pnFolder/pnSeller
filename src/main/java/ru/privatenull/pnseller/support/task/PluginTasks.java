@@ -1,5 +1,6 @@
 package ru.privatenull.pnseller.support.task;
 
+import ru.privatenull.pnseller.integration.Log;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -61,7 +62,7 @@ public final class PluginTasks {
             try {
                 action.run();
             } catch (Throwable failure) {
-                plugin.getLogger().log(Level.WARNING, "Ошибка в задаче pnSeller", failure);
+                Log.error("Ошибка в задаче pnSeller", failure);
             }
         };
         TaskBackend current = backend;

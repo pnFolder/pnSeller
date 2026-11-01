@@ -1,5 +1,6 @@
 package ru.privatenull.pnseller.seller;
 
+import ru.privatenull.pnseller.integration.Log;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -39,7 +40,7 @@ public final class SellerBook {
             try {
                 loaded.put(id, Seller.read(id, YamlConfiguration.loadConfiguration(file)));
             } catch (RuntimeException failure) {
-                plugin.getLogger().log(Level.WARNING, "Скупщик " + name + " не загружен", failure);
+                Log.error("Скупщик " + name + " не загружен", failure);
             }
         }
         sellers = loaded;
