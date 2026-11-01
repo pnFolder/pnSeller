@@ -157,7 +157,7 @@ public final class PnSellerPlugin extends JavaPlugin {
         tasks.timer(autoTicks, autoTicks, this::runAutoSell);
 
         runtimeData.set(new SellerRuntimeData(this));
-        pnRuntime.enabled(registry.all().size(), registry.productCount());
+        pnRuntime.started(registry.all().size(), registry.productCount());
         applyLibraryTranslations();
     }
 
@@ -171,6 +171,7 @@ public final class PnSellerPlugin extends JavaPlugin {
         if (limits != null) limits.save();
         if (quests != null) quests.save(true);
         PnRuntime closingRuntime = pnRuntime;
+        if (closingRuntime != null) closingRuntime.stopped();
         pnRuntime = null;
         tasks.bind(null);
         if (closingRuntime != null) {

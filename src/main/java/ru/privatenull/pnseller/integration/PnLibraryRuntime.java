@@ -6,6 +6,7 @@ import org.pnfolder.pnlibrary.localization.TranslationRequest;
 import org.pnfolder.pnlibrary.api.placeholders.PlaceholderService;
 import org.pnfolder.pnlibrary.api.diagnostics.DiagnosticConfiguration;
 import org.pnfolder.pnlibrary.api.diagnostics.DiagnosticContainer;
+import org.pnfolder.pnlibrary.api.logging.MessageBox;
 import org.pnfolder.pnlibrary.api.plugin.ModuleContext;
 import org.pnfolder.pnlibrary.api.plugin.PluginRegistration;
 import org.pnfolder.pnlibrary.api.remote.PolicyErrorAction;
@@ -91,14 +92,36 @@ public final class PnLibraryRuntime implements PnRuntime {
     }
 
     @Override
-    public void enabled(int categories, int products) {
+    public void started(int categories, int products) {
         if (module == null) return;
         boolean published = registerPlaceholders(data);
-        module.getLifecycle().enabled()
+        MessageBox box = module.getLifecycle().enabled()
                 .ok("Категории", String.valueOf(categories))
-                .ok("Товары", String.valueOf(products))
-                .ok("Плейсхолдеры", published ? "%pnseller_*%" : "недоступны")
-                .show();
+                .ok("Товары", String.valueOf(products));
+        if (published) box.ok("Плейсхолдеры", "%pnseller_*%");
+        else box.warn("Плейсхолдеры", "не зарегистрированы");
+        optional(box, "Vault", "экономика");
+        optional(box, "PlayerPoints", "валюта очков");
+        optional(box, "ProtocolLib", "быстрое обновление меню");
+        optional(box, "LuckPerms", "права и лимиты");
+        box.ok("Диагностика", "/pndebug " + MODULE_ID).show();
+    }
+
+    @Override
+    public void stopped() {
+        if (module == null || module.isClosed()) return;
+        try {
+            module.getLifecycle().disabled()
+                    .ok("Данные", "статистика, рынок и задания сохранены")
+                    .show();
+        } catch (RuntimeException failure) {
+            owner.getLogger().log(Level.FINE, "Не удалось вывести сообщение об остановке pnSeller", failure);
+        }
+    }
+
+    private void optional(MessageBox box, String plugin, String purpose) {
+        if (owner.getServer().getPluginManager().isPluginEnabled(plugin)) box.ok(plugin, purpose);
+        else box.skip(plugin, "не установлен, " + purpose + " недоступна");
     }
 
     /**
@@ -242,15 +265,7 @@ public final class PnLibraryRuntime implements PnRuntime {
 
     @Override
     public void close() {
-        ModuleContext closing = module;
         module = null;
-        if (closing != null && !closing.isClosed()) {
-            try {
-                closing.getLifecycle().disabled().show();
-            } catch (RuntimeException failure) {
-                owner.getLogger().log(Level.FINE, "Не удалось вывести сообщение об остановке pnSeller", failure);
-            }
-        }
         closeRegistration();
     }
 

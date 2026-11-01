@@ -12,7 +12,10 @@ public interface PnRuntime extends AutoCloseable {
     void register(RuntimeData data);
 
     /** Reports that pnSeller has started: shows the console card and publishes placeholders. */
-    void enabled(int categories, int products);
+    void started(int categories, int products);
+
+    /** Shows the shutdown card. Called before the registration is closed. */
+    void stopped();
 
     /** Scheduling through pnLibrary's task scope. */
     TaskBackend taskBackend();
