@@ -133,13 +133,9 @@ public final class PnSellerPlugin extends JavaPlugin {
         sells = new SellService(this);
         menus = new MenuService(this);
 
-        var command = getCommand("pnseller");
-        if (command == null) throw new IllegalStateException("Команда pnseller отсутствует в plugin.yml");
-        var executor = new SellerCommand(this);
-        command.setExecutor(executor);
-        var questCommand = getCommand("pnquests");
-        if (questCommand == null) throw new IllegalStateException("Команда pnquests отсутствует в plugin.yml");
-        questCommand.setExecutor(new ru.privatenull.pnseller.command.QuestCommand(this));
+        pnRuntime.registerCommand("pnseller", java.util.List.of("seller", "skupshik", "sell"), new SellerCommand(this));
+        pnRuntime.registerCommand("pnquests", java.util.List.of("quest", "quests", "zadaniya"),
+                new ru.privatenull.pnseller.command.QuestCommand(this));
         getServer().getPluginManager().registerEvents(new MenuListener(this), this);
 
         long interval = Math.max(30L, getConfig().getLong("stats.save-interval-seconds", 300L)) * 20L;

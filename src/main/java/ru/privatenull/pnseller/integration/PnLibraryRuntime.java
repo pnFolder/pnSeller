@@ -160,6 +160,27 @@ public final class PnLibraryRuntime implements PnRuntime {
     }
 
     @Override
+    public void registerCommand(String name, java.util.List<String> aliases,
+                                java.util.function.Consumer<org.bukkit.command.CommandSender> handler) {
+        module.registerCommand(org.pnfolder.pnlibrary.api.commands.CommandDefinition.builder(name)
+                .aliases(aliases.toArray(String[]::new))
+                .executes(context -> {
+                    org.bukkit.command.CommandSender sender = org.bukkit.Bukkit.getConsoleSender();
+                    if (!context.getSender().isConsole()) {
+                        try {
+                            org.bukkit.entity.Player player =
+                                    org.bukkit.Bukkit.getPlayer(java.util.UUID.fromString(context.getSender().getId()));
+                            if (player != null) sender = player;
+                        } catch (IllegalArgumentException notPlayer) {
+                            // Not a player (for example a command block): handled like the console.
+                        }
+                    }
+                    handler.accept(sender);
+                })
+                .build());
+    }
+
+    @Override
     public String updateStatus(String currentVersion) {
         UpdateRegistration updates = module == null ? null : module.getUpdates();
         if (updates == null) return "&7проверяется";

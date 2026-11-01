@@ -20,6 +20,13 @@ public interface PnRuntime extends AutoCloseable {
     /** Scheduling through pnLibrary's task scope. */
     TaskBackend taskBackend();
 
+    /**
+     * Registers a command through pnLibrary (no plugin.yml entry). The handler receives the Bukkit sender:
+     * the player, or the console for every other sender.
+     */
+    void registerCommand(String name, java.util.List<String> aliases,
+                         java.util.function.Consumer<org.bukkit.command.CommandSender> handler);
+
     String updateStatus(String currentVersion);
 
     /**

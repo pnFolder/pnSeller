@@ -6,15 +6,6 @@ authors: [privatenull]
 website: https://github.com/PnFolder/pnSeller
 description: pnSeller - multi-universal item buyer with an in-game studio
 softdepend: [pnLibrary, ProtocolLib, Vault, PlayerPoints, PlaceholderAPI, LuckPerms]
-commands:
-  pnseller:
-    description: Скупщик предметов
-    usage: /<command>
-    aliases: [seller, skupshik, sell]
-  pnquests:
-    description: Задания скупщика
-    usage: /<command>
-    aliases: [quest, quests, zadaniya]
 permissions:
   pnseller.use:
     description: Открывать скупщика и продавать предметы
