@@ -104,7 +104,7 @@ public final class PnLibraryRuntime implements PnRuntime {
         optional(box, "PlayerPoints", "валюта очков");
         optional(box, "ProtocolLib", "быстрое обновление меню");
         optional(box, "LuckPerms", "права и лимиты");
-        box.ok("Диагностика", "/pndebug " + MODULE_ID).show();
+        box.ok("Диагностика", "/pn debug " + MODULE_ID).show();
     }
 
     @Override
