@@ -7,7 +7,7 @@
       "channel": "stable",
       "description": "Первый релиз: скупщик на 54 слота, Студия для настройки кликами, схемы окна, лимиты на весь сервер.",
       "changelogUrl": "https://github.com/PnFolder/pnSeller/blob/master/.pnlibrary/changelogs/1.0.0.md",
-      "publishedAt": "2026-10-31T12:00:00Z",
+      "publishedAt": "2026-11-01T20:51:51Z",
       "api": {
         "minimum": 1,
         "maximum": 1
@@ -20,8 +20,8 @@
             "minimum": 17
           },
           "url": "https://github.com/PnFolder/pnSeller/releases/download/v1.0.0/pnSeller-1.0.0.jar",
-          "sha256": "1a67bbe7bc46e363a68ae8f4e2bb3b7d89d8a94fd731e7510f9dfd68dfbd48a3",
-          "size": 986493
+          "sha256": "896f25b3f165451c9fc889f3bae6eec2076033de3f2102ae1abd24910186f4e1",
+          "size": 1043863
         }
       ]
     }
