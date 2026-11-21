@@ -29,7 +29,7 @@ import java.util.logging.Level;
 /** Managed pnLibrary integration loaded only after the dependency is enabled. */
 public final class PnLibraryRuntime implements PnRuntime {
 
-    public static final String MINIMUM_VERSION = "0.0.1-dev.6";
+    public static final String MINIMUM_VERSION = "0.1.0-dev.6";
     private static final String MODULE_ID = "pnseller";
     private static final int BSTATS_PROJECT_ID = 35033;
     private static final String FASTSTATS_TOKEN = "75f20bf1bbcc259681dea8e170c24e87";
