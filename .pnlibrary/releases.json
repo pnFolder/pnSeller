@@ -3,6 +3,29 @@
   "product": "pnseller",
   "releases": [
     {
+      "version": "1.1.0",
+      "channel": "stable",
+      "description": "Переход на pnLibrary 0.1.0-dev.6 (API 2): нужна новая библиотека.",
+      "changelogUrl": "https://github.com/PnFolder/pnSeller/blob/master/.pnlibrary/changelogs/1.1.0.md",
+      "publishedAt": "2026-11-21T15:52:07Z",
+      "api": {
+        "minimum": 2,
+        "maximum": 2
+      },
+      "artifacts": [
+        {
+          "file": "pnSeller-1.1.0.jar",
+          "platform": "BUKKIT",
+          "java": {
+            "minimum": 17
+          },
+          "url": "https://github.com/PnFolder/pnSeller/releases/download/v1.1.0/pnSeller-1.1.0.jar",
+          "sha256": "466398a7655a33e95389d9bd04ccc61c2ab6eebc36ecb408e961b0e7f5fcb2d9",
+          "size": 1044085
+        }
+      ]
+    },
+    {
       "version": "1.0.0",
       "channel": "stable",
       "description": "Первый релиз: скупщик на 54 слота, Студия для настройки кликами, схемы окна, лимиты на весь сервер.",
