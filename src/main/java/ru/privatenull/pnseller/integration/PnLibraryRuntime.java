@@ -5,7 +5,7 @@ import org.pnfolder.pnlibrary.common.minecraft.MinecraftVersion;
 import org.pnfolder.pnlibrary.localization.TranslationRequest;
 import org.pnfolder.pnlibrary.api.placeholders.PlaceholderService;
 import org.pnfolder.pnlibrary.api.diagnostics.DiagnosticConfiguration;
-import org.pnfolder.pnlibrary.api.diagnostics.DiagnosticContainer;
+import org.pnfolder.pnlibrary.api.diagnostics.report.DiagnosticContainer;
 import org.pnfolder.pnlibrary.api.logging.MessageBox;
 import org.pnfolder.pnlibrary.api.plugin.ModuleContext;
 import org.pnfolder.pnlibrary.api.plugin.PluginRegistration;
@@ -14,11 +14,11 @@ import org.pnfolder.pnlibrary.api.remote.RemotePolicySettings;
 import org.pnfolder.pnlibrary.api.runtime.PnLibrary;
 import org.pnfolder.pnlibrary.api.runtime.PnLibraryIdentity;
 import org.pnfolder.pnlibrary.api.runtime.PnLibraryProvider;
-import org.pnfolder.pnlibrary.api.updates.UpdateChannel;
+import org.pnfolder.pnlibrary.api.updates.product.UpdateChannel;
 import org.pnfolder.pnlibrary.api.updates.UpdateRegistration;
-import org.pnfolder.pnlibrary.api.updates.UpdateSnapshot;
-import org.pnfolder.pnlibrary.api.tasks.TaskExecution;
-import org.pnfolder.pnlibrary.api.tasks.TaskSpec;
+import org.pnfolder.pnlibrary.api.updates.state.UpdateSnapshot;
+import org.pnfolder.pnlibrary.api.tasks.spec.TaskExecution;
+import org.pnfolder.pnlibrary.api.tasks.spec.TaskSpec;
 import ru.privatenull.pnseller.support.task.PluginTasks;
 import ru.privatenull.pnseller.support.task.TaskBackend;
 
@@ -162,7 +162,7 @@ public final class PnLibraryRuntime implements PnRuntime {
     @Override
     public void registerCommand(String name, java.util.List<String> aliases,
                                 java.util.function.Consumer<org.bukkit.command.CommandSender> handler) {
-        module.registerCommand(org.pnfolder.pnlibrary.api.commands.CommandDefinition.builder(name)
+        module.registerCommand(org.pnfolder.pnlibrary.api.commands.definition.CommandDefinition.builder(name)
                 .aliases(aliases.toArray(String[]::new))
                 .executes(context -> {
                     org.bukkit.command.CommandSender sender = org.bukkit.Bukkit.getConsoleSender();
