@@ -129,15 +129,7 @@ public final class PnLibraryRuntime implements PnRuntime {
     private boolean registerPlaceholders(RuntimeData data) {
         try {
             PlaceholderService service = module.getPlaceholders();
-            service.value("sold", "", PLACEHOLDER_NAMESPACE,
-                    viewer -> String.valueOf(data.soldItems(viewer.getPlayerId())));
-            for (String currency : new String[] {"vault", "playerpoints"}) {
-                service.value("earned." + currency, "", PLACEHOLDER_NAMESPACE,
-                        viewer -> data.earned(viewer.getPlayerId(), currency));
-            }
-            service.value("categories", "", PLACEHOLDER_NAMESPACE, viewer -> String.valueOf(data.categoryCount()));
-            service.value("products", "", PLACEHOLDER_NAMESPACE, viewer -> String.valueOf(data.productCount()));
-            service.value("version", "", PLACEHOLDER_NAMESPACE, viewer -> data.version());
+            SellerPlaceholders.register(service, data);
             return true;
         } catch (RuntimeException | LinkageError failure) {
             Log.error("Плейсхолдеры pnSeller не зарегистрированы; остальные функции работают.", failure);
