@@ -9,12 +9,11 @@ import org.pnfolder.pnlibrary.api.diagnostics.report.DiagnosticContainer;
 import org.pnfolder.pnlibrary.api.logging.MessageBox;
 import org.pnfolder.pnlibrary.api.plugin.ModuleContext;
 import org.pnfolder.pnlibrary.api.plugin.PluginRegistration;
-import org.pnfolder.pnlibrary.api.remote.PolicyErrorAction;
+import org.pnfolder.pnlibrary.api.remote.result.PolicyErrorAction;
 import org.pnfolder.pnlibrary.api.remote.RemotePolicySettings;
 import org.pnfolder.pnlibrary.api.runtime.PnLibrary;
 import org.pnfolder.pnlibrary.api.runtime.PnLibraryIdentity;
 import org.pnfolder.pnlibrary.api.runtime.PnLibraryProvider;
-import org.pnfolder.pnlibrary.api.updates.product.UpdateChannel;
 import org.pnfolder.pnlibrary.api.updates.UpdateRegistration;
 import org.pnfolder.pnlibrary.api.updates.state.UpdateSnapshot;
 import org.pnfolder.pnlibrary.api.tasks.spec.TaskExecution;
@@ -29,7 +28,7 @@ import java.util.logging.Level;
 /** Managed pnLibrary integration loaded only after the dependency is enabled. */
 public final class PnLibraryRuntime implements PnRuntime {
 
-    public static final String MINIMUM_VERSION = "0.1.0-dev.6";
+    public static final String MINIMUM_VERSION = "0.1.0-dev.7";
     private static final String MODULE_ID = "pnseller";
     private static final int BSTATS_PROJECT_ID = 35033;
     private static final String FASTSTATS_TOKEN = "75f20bf1bbcc259681dea8e170c24e87";
@@ -77,12 +76,9 @@ public final class PnLibraryRuntime implements PnRuntime {
                     .remotePolicy(RemotePolicySettings.builder()
                             .source(POLICY_SOURCE)
                             .onError(PolicyErrorAction.KEEP_RUNNING)
-                            .support(PnLibraryIdentity.SUPPORT_URL)
                             .build())
                     .metrics(metrics -> metrics.bStats(BSTATS_PROJECT_ID).fastStats(FASTSTATS_TOKEN))
                     .updates(UPDATE_OWNER, UPDATE_REPOSITORY, updater -> updater
-                            .channel(UpdateChannel.STABLE)
-                            .automaticDownload(false)
                             .configurationBackup(owner.getDataFolder().toPath(), backupFiles())
                             .artifact("(?i)^pnSeller-[0-9].*\\.jar$", 17)));
         } catch (RuntimeException failure) {
