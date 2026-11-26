@@ -129,25 +129,15 @@ public final class PnLibraryRuntime implements PnRuntime {
     private boolean registerPlaceholders(RuntimeData data) {
         try {
             PlaceholderService service = module.getPlaceholders();
-            service.register("sold", String.class, builder -> builder
-                    .resolve(request -> String.valueOf(data.soldItems(request.getPlayerId())))
-                    .fallback("0")
-                    .publishToPlaceholderApi(PLACEHOLDER_NAMESPACE, "sold"));
-            service.register("earned", String.class, builder -> builder
-                    .resolve(request -> data.earned(request.getPlayerId(), request.getParameters().get("value")))
-                    .fallback("0")
-                    .publishToPlaceholderApi(PLACEHOLDER_NAMESPACE, "earned"));
-            service.register("categories", String.class, builder -> builder
-                    .resolve(request -> String.valueOf(data.categoryCount()))
-                    .fallback("0")
-                    .publishToPlaceholderApi(PLACEHOLDER_NAMESPACE, "categories"));
-            service.register("products", String.class, builder -> builder
-                    .resolve(request -> String.valueOf(data.productCount()))
-                    .fallback("0")
-                    .publishToPlaceholderApi(PLACEHOLDER_NAMESPACE, "products"));
-            service.register("version", String.class, builder -> builder
-                    .resolve(request -> data.version())
-                    .publishToPlaceholderApi(PLACEHOLDER_NAMESPACE, "version"));
+            service.value("sold", "", PLACEHOLDER_NAMESPACE,
+                    viewer -> String.valueOf(data.soldItems(viewer.getPlayerId())));
+            for (String currency : new String[] {"vault", "playerpoints"}) {
+                service.value("earned." + currency, "", PLACEHOLDER_NAMESPACE,
+                        viewer -> data.earned(viewer.getPlayerId(), currency));
+            }
+            service.value("categories", "", PLACEHOLDER_NAMESPACE, viewer -> String.valueOf(data.categoryCount()));
+            service.value("products", "", PLACEHOLDER_NAMESPACE, viewer -> String.valueOf(data.productCount()));
+            service.value("version", "", PLACEHOLDER_NAMESPACE, viewer -> data.version());
             return true;
         } catch (RuntimeException | LinkageError failure) {
             Log.error("Плейсхолдеры pnSeller не зарегистрированы; остальные функции работают.", failure);
@@ -162,10 +152,10 @@ public final class PnLibraryRuntime implements PnRuntime {
                 .aliases(aliases.toArray(String[]::new))
                 .executes(context -> {
                     org.bukkit.command.CommandSender sender = org.bukkit.Bukkit.getConsoleSender();
-                    if (!context.getSender().isConsole()) {
+                    if (!org.pnfolder.pnlibrary.api.audience.AudienceExtensions.isConsole(context.getSender())) {
                         try {
                             org.bukkit.entity.Player player =
-                                    org.bukkit.Bukkit.getPlayer(java.util.UUID.fromString(context.getSender().getId()));
+                                    org.bukkit.Bukkit.getPlayer(context.getSender().get(net.kyori.adventure.identity.Identity.UUID).orElseThrow(IllegalArgumentException::new));
                             if (player != null) sender = player;
                         } catch (IllegalArgumentException notPlayer) {
                             // Not a player (for example a command block): handled like the console.
@@ -214,7 +204,7 @@ public final class PnLibraryRuntime implements PnRuntime {
         if (module == null) return;
         try {
             MinecraftVersion version = MinecraftVersion.parse(serverVersion);
-            if (!version.getKnown()) {
+            if (!version.isKnown()) {
                 Log.info("pnLibrary не знает версию сервера " + serverVersion
                         + ", названия предметов берутся из встроенного файла.");
                 return;
