@@ -3,6 +3,29 @@
   "product": "pnseller",
   "releases": [
     {
+      "version": "1.1.2",
+      "channel": "stable",
+      "description": "Переход на pnLibrary 0.1.0-dev.7 (API 3): нужна новая библиотека, на старой плагин не будет обновляться.",
+      "changelogUrl": "https://github.com/PnFolder/pnSeller/blob/master/.pnlibrary/changelogs/1.1.2.md",
+      "publishedAt": "2026-11-28T17:22:54Z",
+      "api": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "artifacts": [
+        {
+          "file": "pnSeller-1.1.2.jar",
+          "platform": "BUKKIT",
+          "java": {
+            "minimum": 17
+          },
+          "url": "https://github.com/PnFolder/pnSeller/releases/download/v1.1.2/pnSeller-1.1.2.jar",
+          "sha256": "19c77201a8f04e6ce72b72e94e5c621fc325c32f1f6bba447a8b35c5193db346",
+          "size": 1046400
+        }
+      ]
+    },
+    {
       "version": "1.1.0",
       "channel": "stable",
       "description": "Переход на pnLibrary 0.1.0-dev.6 (API 2): нужна новая библиотека.",
