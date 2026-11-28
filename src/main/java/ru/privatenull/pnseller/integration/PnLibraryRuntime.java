@@ -9,12 +9,11 @@ import org.pnfolder.pnlibrary.api.diagnostics.report.DiagnosticContainer;
 import org.pnfolder.pnlibrary.api.logging.MessageBox;
 import org.pnfolder.pnlibrary.api.plugin.ModuleContext;
 import org.pnfolder.pnlibrary.api.plugin.PluginRegistration;
-import org.pnfolder.pnlibrary.api.remote.PolicyErrorAction;
+import org.pnfolder.pnlibrary.api.remote.result.PolicyErrorAction;
 import org.pnfolder.pnlibrary.api.remote.RemotePolicySettings;
 import org.pnfolder.pnlibrary.api.runtime.PnLibrary;
 import org.pnfolder.pnlibrary.api.runtime.PnLibraryIdentity;
 import org.pnfolder.pnlibrary.api.runtime.PnLibraryProvider;
-import org.pnfolder.pnlibrary.api.updates.product.UpdateChannel;
 import org.pnfolder.pnlibrary.api.updates.UpdateRegistration;
 import org.pnfolder.pnlibrary.api.updates.state.UpdateSnapshot;
 import org.pnfolder.pnlibrary.api.tasks.spec.TaskExecution;
@@ -29,7 +28,7 @@ import java.util.logging.Level;
 /** Managed pnLibrary integration loaded only after the dependency is enabled. */
 public final class PnLibraryRuntime implements PnRuntime {
 
-    public static final String MINIMUM_VERSION = "0.1.0-dev.6";
+    public static final String MINIMUM_VERSION = "0.1.0-dev.7";
     private static final String MODULE_ID = "pnseller";
     private static final int BSTATS_PROJECT_ID = 35033;
     private static final String FASTSTATS_TOKEN = "75f20bf1bbcc259681dea8e170c24e87";
@@ -77,12 +76,9 @@ public final class PnLibraryRuntime implements PnRuntime {
                     .remotePolicy(RemotePolicySettings.builder()
                             .source(POLICY_SOURCE)
                             .onError(PolicyErrorAction.KEEP_RUNNING)
-                            .support(PnLibraryIdentity.SUPPORT_URL)
                             .build())
                     .metrics(metrics -> metrics.bStats(BSTATS_PROJECT_ID).fastStats(FASTSTATS_TOKEN))
                     .updates(UPDATE_OWNER, UPDATE_REPOSITORY, updater -> updater
-                            .channel(UpdateChannel.STABLE)
-                            .automaticDownload(false)
                             .configurationBackup(owner.getDataFolder().toPath(), backupFiles())
                             .artifact("(?i)^pnSeller-[0-9].*\\.jar$", 17)));
         } catch (RuntimeException failure) {
@@ -133,25 +129,7 @@ public final class PnLibraryRuntime implements PnRuntime {
     private boolean registerPlaceholders(RuntimeData data) {
         try {
             PlaceholderService service = module.getPlaceholders();
-            service.register("sold", String.class, builder -> builder
-                    .resolve(request -> String.valueOf(data.soldItems(request.getPlayerId())))
-                    .fallback("0")
-                    .publishToPlaceholderApi(PLACEHOLDER_NAMESPACE, "sold"));
-            service.register("earned", String.class, builder -> builder
-                    .resolve(request -> data.earned(request.getPlayerId(), request.getParameters().get("value")))
-                    .fallback("0")
-                    .publishToPlaceholderApi(PLACEHOLDER_NAMESPACE, "earned"));
-            service.register("categories", String.class, builder -> builder
-                    .resolve(request -> String.valueOf(data.categoryCount()))
-                    .fallback("0")
-                    .publishToPlaceholderApi(PLACEHOLDER_NAMESPACE, "categories"));
-            service.register("products", String.class, builder -> builder
-                    .resolve(request -> String.valueOf(data.productCount()))
-                    .fallback("0")
-                    .publishToPlaceholderApi(PLACEHOLDER_NAMESPACE, "products"));
-            service.register("version", String.class, builder -> builder
-                    .resolve(request -> data.version())
-                    .publishToPlaceholderApi(PLACEHOLDER_NAMESPACE, "version"));
+            SellerPlaceholders.register(service, data);
             return true;
         } catch (RuntimeException | LinkageError failure) {
             Log.error("Плейсхолдеры pnSeller не зарегистрированы; остальные функции работают.", failure);
@@ -166,10 +144,10 @@ public final class PnLibraryRuntime implements PnRuntime {
                 .aliases(aliases.toArray(String[]::new))
                 .executes(context -> {
                     org.bukkit.command.CommandSender sender = org.bukkit.Bukkit.getConsoleSender();
-                    if (!context.getSender().isConsole()) {
+                    if (!org.pnfolder.pnlibrary.api.audience.AudienceExtensions.isConsole(context.getSender())) {
                         try {
                             org.bukkit.entity.Player player =
-                                    org.bukkit.Bukkit.getPlayer(java.util.UUID.fromString(context.getSender().getId()));
+                                    org.bukkit.Bukkit.getPlayer(context.getSender().get(net.kyori.adventure.identity.Identity.UUID).orElseThrow(IllegalArgumentException::new));
                             if (player != null) sender = player;
                         } catch (IllegalArgumentException notPlayer) {
                             // Not a player (for example a command block): handled like the console.
@@ -218,7 +196,7 @@ public final class PnLibraryRuntime implements PnRuntime {
         if (module == null) return;
         try {
             MinecraftVersion version = MinecraftVersion.parse(serverVersion);
-            if (!version.getKnown()) {
+            if (!version.isKnown()) {
                 Log.info("pnLibrary не знает версию сервера " + serverVersion
                         + ", названия предметов берутся из встроенного файла.");
                 return;
