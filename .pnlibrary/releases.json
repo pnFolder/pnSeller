@@ -3,6 +3,29 @@
   "product": "pnseller",
   "releases": [
     {
+      "version": "1.1.5",
+      "channel": "stable",
+      "description": "Файл плагина стал меньше: примерно 1 МБ → 840 КБ.",
+      "changelogUrl": "https://github.com/PnFolder/pnSeller/blob/master/.pnlibrary/changelogs/1.1.5.md",
+      "publishedAt": "2026-12-17T11:35:11Z",
+      "api": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "artifacts": [
+        {
+          "file": "pnSeller-1.1.5.jar",
+          "platform": "BUKKIT",
+          "java": {
+            "minimum": 17
+          },
+          "url": "https://github.com/PnFolder/pnSeller/releases/download/v1.1.5/pnSeller-1.1.5.jar",
+          "sha256": "5d7bc86164f3611be899c5da44e9a281320b68959408dd17fea64f4cb2deedf5",
+          "size": 841263
+        }
+      ]
+    },
+    {
       "version": "1.1.4",
       "channel": "stable",
       "description": "Подключение к pnLibrary 0.1.0-dev.14.",
