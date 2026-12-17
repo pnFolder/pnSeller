@@ -5,7 +5,7 @@ plugins {
 }
 
 group = 'ru.privatenull'
-version = '1.1.4'
+version = '1.1.5'
 
 repositories {
     mavenLocal()
@@ -57,6 +57,11 @@ tasks {
             attributes 'paperweight-mappings-namespace': 'spigot'
         }
         mergeServiceFiles()
+        // Gson stays whole: Paper 1.16.5 ships Gson 2.8.0, older than the bootstrap needs. Its build metadata is not needed.
+        dependencies {
+            exclude(dependency('com.google.errorprone:.*:.*'))
+        }
+        exclude('META-INF/maven/**', 'META-INF/proguard/**', 'META-INF/LICENSE*', 'META-INF/NOTICE*', 'META-INF/versions/9/module-info.class', 'module-info.class')
         // Runtime services (lifecycle, updates, metrics, logging) belong to the installed pnLibrary plugin.
         relocate('com.google.gson', 'ru.privatenull.pnseller.libs.gson')
         relocate('org.pnfolder.pnlibrary.bootstrap','ru.privatenull.pnseller.libs.pnbootstrap')
@@ -66,6 +71,19 @@ tasks {
 
     jar {
         archiveClassifier.set('plain')
+    }
+
+    processResources {
+        // The bundled Minecraft language files are full game dumps; ItemLocalization reads only item, block and enchantment names.
+        doLast {
+            def keep = ['item.minecraft.', 'block.minecraft.', 'enchantment.minecraft.']
+            def generator = new groovy.json.JsonGenerator.Options().disableUnicodeEscaping().build()
+            fileTree(destinationDir).matching { include 'pnlibrary/lang/*.json' }.each { file ->
+                def all = new groovy.json.JsonSlurper().parse(file, 'UTF-8')
+                def used = all.findAll { key, value -> keep.any { key.startsWith(it) } }
+                file.setText(generator.toJson(used), 'UTF-8')
+            }
+        }
     }
 
     build {
